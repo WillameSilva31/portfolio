@@ -19,9 +19,9 @@ deploy na Netlify. Detalhes e alternativas em [research.md](./research.md).
 
 ## Technical Context
 
-**Language/Version**: TypeScript 5.x (`strict`), React 19, Node.js 22 LTS para build
+**Language/Version**: TypeScript 7 (`strict`; versão trazida pelo template atual do Vite), React 19, Node.js 22 LTS para build
 
-**Primary Dependencies**: Vite 6 (`@vitejs/plugin-react`), Tailwind CSS 4
+**Primary Dependencies**: Vite 8 (`@vitejs/plugin-react`; o template atual do Vite traz o oxlint no lugar do ESLint, e o Vitest é o 5), Tailwind CSS 4
 (`@tailwindcss/vite`), `@emailjs/browser`, `@fontsource/shojumaru`, `@fontsource/arimo`
 
 **Storage**: nenhum banco. `localStorage` só para a chave `samuraiIntroVista`
@@ -116,7 +116,7 @@ specs/001-portfolio-v2/
 ├── package.json
 ├── vite.config.ts              # React + Tailwind + configuração do Vitest
 ├── tsconfig.json / tsconfig.app.json / tsconfig.node.json
-├── eslint.config.js
+├── .oxlintrc.json
 ├── .env.example                # VITE_EMAILJS_* sem valores
 ├── .env                        # valores reais (ignorado pelo git)
 ├── .gitignore
