@@ -192,18 +192,18 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 
 ### Tests for User Story 5
 
-- [ ] T064 [P] [US5] Escrever `tests/intro/should-play-intro.test.ts` com a tabela de casos de [contracts/intro.md](./contracts/intro.md) (1ª visita, 2ª visita, `?intro`, movimento reduzido, celular, `#projetos`, `localStorage` inacessível)
+- [X] T064 [P] [US5] Escrever `tests/intro/should-play-intro.test.ts` com a tabela de casos de [contracts/intro.md](./contracts/intro.md) (1ª visita, 2ª visita, `?intro`, movimento reduzido, celular, `#projetos`, `localStorage` inacessível)
 
 ### Implementation for User Story 5
 
-- [ ] T065 [P] [US5] Criar `src/intro/shouldPlayIntro.ts` (função pura do contrato) e o leitor/gravador seguro da chave `samuraiIntroVista` (data-model.md `IntroState`)
-- [ ] T066 [P] [US5] Criar `src/intro/BreathingSamurai.tsx`: sprite final decorativo (`alt=""`), no computador caixa 316×264 a ~92px da direita e ~129px da base da Home com animação CSS de escala 1→1,02 em ~4 s; no celular ~140px, estático, sem cobrir texto; sem animação com movimento reduzido
-- [ ] T067 [US5] Colocar `BreathingSamurai` em `src/components/screens/HomeScreen.tsx` (computador e celular, spec FR-063, FR-066)
-- [ ] T068 [US5] Portar `referencias/intro/samurai-intro.js` para `src/intro/playSamuraiIntro.ts` com a API `playSamuraiIntro({ getTarget, onTextReveal, onDone })` do contrato: sprites importados de `src/assets/intro/`, elemento `flash` removido, posição final a partir de `target`, limpeza completa, recalcular no `resize`, `?t=` só em `import.meta.env.DEV`
-- [ ] T069 [US5] Em `index.html`, script inline mínimo que aplica a cobertura preta `intro` desde o primeiro quadro apenas quando as condições do contrato valem (largura ≥ 1024, hash vazio/`#home`, sem movimento reduzido, sem a chave ou com `?intro`); a cobertura é só visual (`aria-hidden`, `pointer-events: none`). As condições MUST ser idênticas às de `src/intro/shouldPlayIntro.ts`, com comentário nos dois arquivos apontando um para o outro e para [contracts/intro.md](./contracts/intro.md)
-- [ ] T070 [US5] Criar `src/intro/SamuraiIntro.tsx`: decide com `shouldPlayIntro`, grava a chave ao iniciar, pré-carrega os sprites, oculta o `BreathingSamurai` durante a animação, chama `playSamuraiIntro` com a caixa do `BreathingSamurai`, remove a cobertura no fim (redimensionar não interrompe a animação, spec › Casos-limite); se a cobertura existir mas `shouldPlayIntro` for falso, removê-la imediatamente (proteção contra divergência com T069); montar em `src/App.tsx`
-- [ ] T071 [US5] Em `src/components/screens/HomeScreen.tsx`, revelar linha de apoio → título → subtítulo → botões (só `opacity`, ~150 ms entre eles) ao receber `onTextReveal`; sem intro, textos visíveis desde o início
-- [ ] T072 [US5] Rodar `npm test` e quickstart.md › US5 passos 1–8 (incluindo conferência quadro a quadro: sem branco, samurai sempre escuro, feixe uma vez, ≤ 6 s); commit
+- [X] T065 [P] [US5] Criar `src/intro/shouldPlayIntro.ts` (função pura do contrato) e o leitor/gravador seguro da chave `samuraiIntroVista` (data-model.md `IntroState`)
+- [X] T066 [P] [US5] Criar `src/intro/BreathingSamurai.tsx`: sprite final decorativo (`alt=""`), no computador caixa 316×264 a ~92px da direita e ~129px da base da Home com animação CSS de escala 1→1,02 em ~4 s; no celular ~140px, estático, sem cobrir texto; sem animação com movimento reduzido
+- [X] T067 [US5] Colocar `BreathingSamurai` em `src/components/screens/HomeScreen.tsx` (computador e celular, spec FR-063, FR-066)
+- [X] T068 [US5] Portar `referencias/intro/samurai-intro.js` para `src/intro/playSamuraiIntro.ts` com a API `playSamuraiIntro({ getTarget, onTextReveal, onDone })` do contrato: sprites importados de `src/assets/intro/`, elemento `flash` removido, posição final a partir de `target`, limpeza completa, recalcular no `resize`, `?t=` só em `import.meta.env.DEV`
+- [X] T069 [US5] Em `index.html`, script inline mínimo que aplica a cobertura preta `intro` desde o primeiro quadro apenas quando as condições do contrato valem (largura ≥ 1024, hash vazio/`#home`, sem movimento reduzido, sem a chave ou com `?intro`); a cobertura é só visual (`aria-hidden`, `pointer-events: none`). As condições MUST ser idênticas às de `src/intro/shouldPlayIntro.ts`, com comentário nos dois arquivos apontando um para o outro e para [contracts/intro.md](./contracts/intro.md)
+- [X] T070 [US5] Criar `src/intro/SamuraiIntro.tsx`: decide com `shouldPlayIntro`, grava a chave ao iniciar, pré-carrega os sprites, oculta o `BreathingSamurai` durante a animação, chama `playSamuraiIntro` com a caixa do `BreathingSamurai`, remove a cobertura no fim (redimensionar não interrompe a animação, spec › Casos-limite); se a cobertura existir mas `shouldPlayIntro` for falso, removê-la imediatamente (proteção contra divergência com T069); montar em `src/App.tsx`
+- [X] T071 [US5] Em `src/components/screens/HomeScreen.tsx`, revelar linha de apoio → título → subtítulo → botões (só `opacity`, ~150 ms entre eles) ao receber `onTextReveal`; sem intro, textos visíveis desde o início
+- [X] T072 [US5] Rodar `npm test` e quickstart.md › US5 passos 1–8 (incluindo conferência quadro a quadro: sem branco, samurai sempre escuro, feixe uma vez, ≤ 6 s); commit
 
 **Checkpoint**: todas as histórias funcionando.
 
