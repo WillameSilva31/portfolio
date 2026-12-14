@@ -21,6 +21,9 @@
   --shadow-form: 0 10px 30px rgb(0 0 0 / 0.12);
   --shadow-photo: 0 20px 40px rgb(0 0 0 / 0.3);
   --shadow-hard: 0 10px 0 #1a1a1a, 0 11px 0 4px #000000;
+  /* Cartão-botão de certificados (FR-032): sobe 4px sobre a base / afunda 6px nela. */
+  --shadow-hard-raised: 0 14px 0 #1a1a1a, 0 15px 0 4px #000000;
+  --shadow-hard-pressed: 0 4px 0 #1a1a1a, 0 5px 0 4px #000000;
 
   --animate-breathe: breathe 4s ease-in-out infinite;
 
