@@ -1,0 +1,455 @@
+# Feature Specification: Portfólio Pessoal v2
+
+**Feature Branch**: `001-portfolio-v2`
+
+**Created**: 2026-12-14
+
+**Status**: Draft
+
+**Input**: User description: "Nova versão do portfólio, para recrutadores e clientes conhecerem
+meu trabalho e entrarem em contato. Textos em referencias/conteudo.md; layout nas telas v2 do
+Figma (https://www.figma.com/design/XgcV7iYxH5Woe0OzNp2Z5T/). Sete telas com menu e paginação
+horizontal no computador; página única com rolagem vertical no celular; animação de entrada do
+samurai na primeira visita; botões e links reais; carrossel de seis projetos; formulário de
+contato que entrega a mensagem no e-mail do autor."
+
+**Fontes da verdade**: textos em `referencias/conteudo.md` (usados exatamente como estão); layout,
+cores, fontes e hierarquia nas telas v2 do Figma; imagens do samurai em
+`referencias/intro/sprites/` (apenas as versões escuras `p1`–`p6`); foto em
+`referencias/foto.jpg`; comportamento de referência da animação em
+`referencias/intro/samurai-intro.js`.
+
+## Definições
+
+- **Modo computador**: janela com largura a partir de 1024px (inclui tablet deitado). As sete
+  telas ficam lado a lado e a troca é horizontal.
+- **Modo celular**: janela com largura abaixo de 1024px (mínimo suportado: 360px; inclui
+  tablet em pé). As sete
+  seções ficam empilhadas numa página única com rolagem apenas vertical.
+- **Tela atual**: no modo computador, a tela visível; no modo celular, a seção que ocupa a maior
+  parte da área visível.
+- **Primeira visita**: o navegador do visitante ainda não registrou que a animação de entrada
+  foi vista.
+
+## Clarifications
+
+### Session 2026-12-14
+
+- Q: A partir de que largura de janela o site deve usar o modo computador em vez do modo
+  celular? → A: A partir de 1024px; tablet em pé usa o modo celular e tablet deitado usa o
+  modo computador.
+- Q: No celular, onde o samurai deve ficar depois da animação de entrada? → A: No modo celular
+  não há animação de entrada; a Home aparece direto com o samurai parado e pequeno no canto.
+- Q: O endereço da página deve mudar conforme a tela, para que "Voltar" e links diretos
+  funcionem? → A: Sim; o endereço reflete a tela, links diretos abrem a tela certa e
+  "Voltar"/"Avançar" do navegador trocam de tela; no celular, o link rola até a seção.
+- Q: A frase da tela Sobre "…mostra o que você sabe o caminho que vai seguir." deve ser
+  corrigida? → A: Sim, para "…afinal é explicando que você mostra o que sabe e o caminho que
+  vai seguir."; `referencias/conteudo.md` foi atualizado primeiro e segue como fonte da
+  verdade.
+
+### Session 2026-12-14 (decisões do plano)
+
+- Q: Vermelho sobre fundo escuro e texto de exemplo reprovam o contraste AA; ajustar? → A:
+  Sim: `#ff7070` para vermelho sobre `#333333`; texto de exemplo a 75%.
+- Q: Como destacar Contato como tela atual? → A: Sublinhado vermelho abaixo do botão Contato.
+- Q: Textos de mensagens e rótulos acessíveis que não estão em `conteudo.md`? → A: Usar as
+  propostas do plano, registradas em `referencias/conteudo.md` (seção "Textos de interface").
+- Q: Textos antigos no frame Intro do Figma? → A: Usar apenas a v2 (`conteudo.md`).
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Conhecer o trabalho navegando pelas sete telas (Priority: P1)
+
+Um recrutador ou cliente abre o portfólio e percorre Home, Sobre, Experiência, Projetos,
+Habilidades, Formação e Contato. No computador, troca de tela pelo menu do topo, pela
+paginação embaixo ou pelas setas do teclado, e as telas deslizam para o lado. No celular, rola
+a página para baixo ou usa o menu recolhível para ir direto a uma seção.
+
+**Why this priority**: é o propósito do portfólio: apresentar o trabalho. Sem conteúdo e
+navegação, nada mais tem valor.
+
+**Independent Test**: abrir o site no modo computador e no modo celular, visitar as sete telas
+por cada forma de navegação disponível e conferir os textos com `referencias/conteudo.md`.
+
+**Acceptance Scenarios**:
+
+1. **Given** o modo computador na Home, **When** o visitante clica em "Projetos" no menu,
+   **Then** as telas deslizam na horizontal até Projetos, o item "Projetos" fica destacado no
+   menu e a paginação mostra "04 / 07 Projetos".
+2. **Given** o modo computador na tela Experiência, **When** o visitante clica em "próxima" na
+   paginação, **Then** a tela Projetos aparece deslizando da direita para a esquerda; **When**
+   clica em "anterior", **Then** volta para Experiência deslizando no sentido contrário.
+3. **Given** o modo computador com o foco fora de campos de texto, **When** o visitante
+   pressiona a seta para a direita ou para a esquerda, **Then** avança ou volta uma tela.
+4. **Given** o modo computador na Home, **When** o visitante tenta voltar (paginação "anterior"
+   ou seta para a esquerda), **Then** nada acontece e o controle "anterior" aparece
+   desabilitado; o mesmo vale para "próxima" na tela Contato.
+5. **Given** o modo computador e uma tela cujo conteúdo é mais alto que a janela, **When** o
+   visitante rola com o mouse sobre ela, **Then** apenas essa tela rola na vertical; menu e
+   paginação continuam visíveis e as outras telas não se movem.
+6. **Given** o modo celular, **When** o visitante abre a página, **Then** as sete seções
+   aparecem uma abaixo da outra, não há paginação embaixo, não há barra de rolagem horizontal e
+   arrastar para o lado não troca de seção.
+7. **Given** o modo celular, **When** o visitante abre o menu recolhível e toca em
+   "Habilidades", **Then** o menu fecha e a página rola até o início da seção Habilidades.
+8. **Given** qualquer modo, **When** o visitante compara cada texto exibido com
+   `referencias/conteudo.md`, **Then** todos coincidem, sem textos, datas, projetos ou links
+   a mais ou a menos.
+9. **Given** qualquer largura entre 360px e 1920px, **When** o visitante percorre o site,
+   **Then** nunca surge barra de rolagem horizontal na página.
+10. **Given** apenas o teclado, **When** o visitante navega com Tab, **Then** alcança todos os
+    itens do menu, da paginação, botões, links e campos, sempre com o foco visível.
+11. **Given** o modo computador, **When** o visitante vai para Projetos, **Then** o endereço
+    passa a terminar em `#projetos`; **When** clica em "Voltar" do navegador, **Then** retorna
+    à tela anterior e o endereço acompanha.
+12. **Given** um link terminado em `#contato`, **When** aberto no modo computador, **Then** o
+    site abre direto na tela Contato; **When** aberto no modo celular, **Then** a página
+    abre rolada até a seção Contato.
+
+---
+
+### User Story 2 - Acessar links, currículo e certificados (Priority: P1)
+
+O visitante usa os botões e links para ver projetos, baixar o currículo, ver os certificados,
+abrir o código do portfólio e chegar ao autor por LinkedIn, GitHub, e-mail ou WhatsApp.
+
+**Why this priority**: é como o visitante aprofunda a avaliação e inicia o contato; link
+quebrado prejudica a credibilidade (Princípio III).
+
+**Independent Test**: clicar em cada botão e link do site e confirmar o destino e a forma de
+abertura listados abaixo.
+
+**Acceptance Scenarios**:
+
+1. **Given** a Home no modo computador, **When** o visitante clica em "Ver projetos", **Then**
+   a tela Projetos é exibida (deslizando); no modo celular, a página rola até a seção Projetos.
+2. **Given** a Home, **When** o visitante clica em "Baixar currículo", **Then** o currículo
+   (https://drive.google.com/file/d/113o4rrbEw_uus8nwIb4vufei3Uo5yiZg/view?usp=sharing) abre em
+   nova aba e o portfólio continua aberto na aba original.
+3. **Given** a tela Formação, **When** o visitante clica em "Para ver todos os certificados,
+   basta clicar aqui ↑", **Then** a pasta do Drive
+   (https://drive.google.com/drive/folders/1uCLxlQ3Y3JfNJSDtWRPXsOw4WggxJZGs?usp=drive_link)
+   abre em nova aba.
+4. **Given** a tela Contato, **When** o visitante clica em "Código deste portfólio" no rodapé,
+   **Then** o repositório público indicado pelo autor (ver FR-033) abre em nova aba e mostra o
+   código deste portfólio.
+5. **Given** a tela Contato, **When** o visitante clica no LinkedIn, **Then**
+   https://linkedin.com/in/WillameSilvaDev abre em nova aba; **When** clica no GitHub,
+   **Then** https://github.com/WillameSilva31 abre em nova aba.
+6. **Given** a tela Contato, **When** o visitante clica no e-mail, **Then** o aplicativo de
+   e-mail do visitante abre com o destinatário willamesilvaop@gmail.com preenchido.
+7. **Given** a tela Contato, **When** o visitante clica no WhatsApp, **Then** abre em nova aba
+   uma conversa com o número +55 (98) 98222-1376.
+8. **Given** a tela Projetos, **When** o visitante procura botões de link, **Then** apenas
+   Tutela F.C exibe "Ver site" (https://tutelafc.com.br) e apenas UAIfood exibe "Código no
+   GitHub" (https://github.com/WillameSilva31/cardapio), ambos abrindo em nova aba; os demais
+   quatro cartões não exibem botão de link.
+
+---
+
+### User Story 3 - Ver os seis projetos no carrossel (Priority: P1)
+
+O visitante vê os seis projetos. No computador, três por vez, avançando com setas; no
+celular, todos em lista vertical.
+
+**Why this priority**: Projetos é a tela mais importante para avaliar o trabalho, e o botão
+principal da Home aponta para ela.
+
+**Independent Test**: abrir a tela Projetos nos dois modos e percorrer todos os cartões.
+
+**Acceptance Scenarios**:
+
+1. **Given** a tela Projetos no modo computador, **When** ela é aberta, **Then** mostra os
+   cartões 1 a 3, o contador "1–3 de 6", a seta "anterior" desabilitada e a seta "próxima"
+   habilitada.
+2. **Given** os cartões 1–3 visíveis, **When** o visitante clica em "próxima", **Then** os
+   cartões deslizam suavemente para o lado, passam a ser exibidos os cartões 4 a 6, o contador
+   mostra "4–6 de 6", a seta "próxima" fica desabilitada e a "anterior" habilitada.
+3. **Given** três cartões visíveis no modo computador, **When** o visitante compara os
+   cartões, **Then** título, descrição, tags e link (quando existe) começam na mesma altura
+   em todos os três, mesmo com textos de tamanhos diferentes.
+4. **Given** a seção Projetos no modo celular, **When** o visitante rola, **Then** os seis
+   cartões aparecem um abaixo do outro, sem setas e sem contador.
+5. **Given** os cartões de "IA para análise de documentos jurídicos" e "Gestão do ciclo de vida
+   de contratos", **When** exibidos, **Then** mostram "Projeto interno · Porto do Itaqui" no
+   lugar da imagem; o cartão Tutela F.C mostra "Tutela F.C" sobre fundo escuro; Pouso Obras
+   Sociais, UAIfood e WriteIm mostram suas imagens com texto alternativo.
+6. **Given** os controles do carrossel, **When** usados apenas com teclado, **Then** as setas
+   do carrossel são alcançáveis por Tab, acionáveis por Enter/Espaço e anunciam seu estado
+   desabilitado.
+
+---
+
+### User Story 4 - Enviar uma mensagem pelo formulário de contato (Priority: P2)
+
+O visitante preenche Nome, E-mail e Mensagem e envia. A mensagem chega ao e-mail do autor, e o
+visitante vê na própria página se está enviando, se deu certo ou se falhou.
+
+**Why this priority**: é o canal mais direto de conversão, mas os links de contato (P1) já
+permitem o contato mesmo sem o formulário.
+
+**Independent Test**: enviar uma mensagem de teste e confirmar o recebimento em
+willamesilvaop@gmail.com; simular falha de envio e confirmar o estado de erro.
+
+**Acceptance Scenarios**:
+
+1. **Given** o formulário preenchido com dados válidos, **When** o visitante clica em
+   "Enviar mensagem", **Then** o botão mostra o estado "enviando" e fica desabilitado; ao
+   terminar, aparece na página uma mensagem de sucesso, o formulário é limpo, e a mensagem
+   chega a willamesilvaop@gmail.com contendo nome, e-mail e texto do visitante.
+2. **Given** algum campo vazio, **When** o visitante tenta enviar, **Then** nada é enviado e
+   cada campo vazio exibe, junto a ele, a indicação de que é obrigatório.
+3. **Given** um e-mail inválido (ex.: "joao@", "joao.com"), **When** o visitante tenta enviar,
+   **Then** nada é enviado e o campo E-mail exibe a indicação de formato inválido.
+4. **Given** um envio em andamento, **When** o visitante clica de novo em enviar ou pressiona
+   Enter, **Then** nenhum segundo envio é feito.
+5. **Given** uma falha no envio (ex.: sem internet), **When** o envio termina, **Then** aparece
+   na página uma mensagem de erro com orientação para tentar de novo ou usar os outros canais
+   de contato, e o nome, o e-mail e a mensagem digitados continuam nos campos.
+6. **Given** qualquer resultado do envio, **When** ele é exibido, **Then** não é usada janela
+   de alerta do navegador e o resultado é anunciado a leitores de tela.
+
+---
+
+### User Story 5 - Ver a animação de entrada do samurai na primeira visita (Priority: P3)
+
+Na primeira visita, a tela começa preta, um feixe branco a corta, o samurai aparece, golpeia,
+dá um mortal e pousa no canto inferior direito da Home; os textos surgem depois e o samurai
+fica "respirando" no canto.
+
+**Why this priority**: reforça a identidade visual e deixa uma boa impressão, mas o portfólio
+cumpre seu objetivo sem ela.
+
+**Independent Test**: abrir o site num navegador sem histórico de visita, assistir à
+animação, recarregar e confirmar que ela não se repete; repetir com "reduzir movimento" ativo
+no sistema.
+
+**Acceptance Scenarios**:
+
+1. **Given** a primeira visita no modo computador, sem preferência por menos movimento,
+   **When** o site abre,
+   **Then** a sequência é, em ordem: tela preta desde o primeiro quadro (nunca branca); um
+   feixe branco corta a tela uma única vez; o samurai aparece com a espada erguida e depois na
+   pose do corte, que fica visível por mais tempo que a pose anterior; ele dá um mortal,
+   diminui de tamanho e pousa no canto inferior direito da Home, espelhando a posição do botão
+   "Ver projetos"; em seguida, os textos da Home surgem aos poucos.
+2. **Given** a animação em qualquer momento, **When** observada quadro a quadro, **Then** o
+   samurai aparece sempre em preto (nunca em versão clara sobre fundo preto), não há piscadas
+   nem fundo branco, e o feixe não reaparece.
+3. **Given** a animação terminada, **When** o visitante permanece na Home, **Then** o samurai
+   continua no canto com um movimento sutil de "respiração", indefinidamente.
+4. **Given** um visitante que já viu a animação neste navegador, **When** abre o site de novo,
+   **Then** a Home aparece direto, já com o samurai no canto.
+5. **Given** o sistema com "reduzir movimento" ativo, **When** o site abre, **Then** não há
+   animação de entrada nem "respiração": a Home aparece direto, com o samurai parado no canto.
+6. **Given** a animação em andamento, **When** o visitante usa o teclado, um leitor de tela ou
+   o menu, **Then** o conteúdo já está acessível e a navegação funciona; a animação não
+   bloqueia cliques nem foco.
+7. **Given** o modo celular, mesmo na primeira visita, **When** o site abre, **Then** não há
+   animação de entrada nem "respiração": a Home aparece direto, com o samurai parado, em
+   tamanho pequeno, no canto inferior direito da seção Home, sem cobrir textos nem botões.
+
+---
+
+### Edge Cases
+
+- Largura exatamente 1024px: usa o modo computador; 1023px usa o modo celular.
+- Janela redimensionada entre os modos: o visitante continua na mesma tela/seção que estava
+  vendo, sem rolagem horizontal residual.
+- Setas do teclado com o foco num campo do formulário: movem o cursor no texto e não trocam de
+  tela.
+- Tela atual é a Home ou a Contato: o controle sem destino ("anterior" na Home, "próxima" em
+  Contato) fica desabilitado.
+- Cliques rápidos repetidos em "próxima" ou no menu: o site termina em uma tela válida, sem
+  parar entre duas telas.
+- Imagem de projeto que não carrega: o cartão mantém o tamanho e exibe o texto alternativo.
+- Abrir o site no modo celular não conta como ter visto a animação; se o mesmo navegador
+  depois abrir no modo computador, a animação toca. Redimensionar a janela durante a visita
+  não inicia nem interrompe a animação.
+- Primeira visita por um link direto para outra tela (ex.: `#projetos`): a tela pedida abre
+  direto, sem animação, e a visita não conta como animação vista.
+- Endereço com identificador desconhecido (ex.: `#blog`): abre a Home.
+- Visitante que bloqueia o armazenamento do navegador: a animação pode tocar a cada visita,
+  mas o site continua funcionando.
+- Menu recolhível aberto no celular: fecha com Esc, ao tocar num item ou no botão de fechar,
+  e o foco volta ao botão do menu.
+- Mensagem do formulário muito longa ou com caracteres especiais/emoji: é enviada sem perda.
+- Altura de janela pequena no modo computador (ex.: 1366×600): a tela que não couber rola na
+  vertical, sem cortar conteúdo.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+**Conteúdo**
+
+- **FR-001**: O site MUST exibir sete telas, nesta ordem: Home, Sobre, Experiência, Projetos,
+  Habilidades, Formação e Contato, com os textos de `referencias/conteudo.md` exatamente como
+  estão.
+- **FR-002**: O layout, as cores (`#333333`, `#fffdd0`, `#d31717`) e as fontes (Shojumaru nos
+  títulos, Arimo no texto) MUST seguir as telas v2 do Figma (só os frames com prefixo `v2`),
+  com estes ajustes de contraste aprovados pelo autor: texto vermelho sobre fundo `#333333`
+  usa `#ff7070`; o texto de exemplo dos campos usa 75% de opacidade.
+- **FR-003**: A tela Sobre MUST exibir a foto `referencias/foto.jpg` em formato redondo,
+  recortada no rosto e nos ombros, com texto alternativo.
+- **FR-004**: A tela Experiência MUST listar as seis experiências na ordem de
+  `conteudo.md`, cada uma com período, cargo, empresa, descrição e tags.
+- **FR-005**: A tela Habilidades MUST exibir os seis grupos de habilidades e o bloco "Como
+  trabalho".
+- **FR-006**: A tela Formação MUST exibir as duas formações, os certificados em destaque e o
+  botão para a pasta de certificados.
+- **FR-007**: A tela Contato MUST exibir o texto "Vamos conversar?", os quatro canais de
+  contato, o formulário e o rodapé "© 2026 Willame Silva Oliveira Filho · Tijolo por tijolo. 🧱"
+  com o link "Código deste portfólio".
+
+**Navegação (modo computador)**
+
+- **FR-010**: O menu no topo MUST ficar sempre visível e destacar o item da tela atual.
+  "Willame Silva" no menu leva à Home. Quando a tela atual é Contato, o botão Contato
+  (sempre vermelho) ganha um sublinhado vermelho (`#ff7070`) abaixo dele.
+- **FR-011**: A paginação embaixo MUST ter "anterior", "próxima" e a posição no formato
+  "NN / 07 Nome da tela" (ex.: "04 / 07 Projetos").
+- **FR-012**: As telas MUST trocar deslizando na horizontal, no sentido da navegação, ao usar
+  o menu, a paginação ou as setas ← e → do teclado.
+- **FR-013**: A tela cujo conteúdo não couber na altura da janela MUST rolar na vertical de
+  forma independente; nenhuma rolagem horizontal da página é permitida.
+- **FR-014**: O endereço da página MUST refletir a tela atual com os identificadores `#home`,
+  `#sobre`, `#experiencia`, `#projetos`, `#habilidades`, `#formacao` e `#contato`. Abrir um
+  endereço com identificador MUST exibir a tela correspondente (no modo celular, rolar até a
+  seção); "Voltar" e "Avançar" do navegador MUST trocar de tela no modo computador.
+  Identificador ausente ou desconhecido abre a Home.
+
+**Navegação (modo celular)**
+
+- **FR-020**: As sete seções MUST ficar empilhadas numa página única, com rolagem apenas
+  vertical, sem paginação embaixo e sem gesto de arrastar para o lado.
+- **FR-021**: O menu MUST virar um menu recolhível; tocar num item MUST fechar o menu e rolar
+  a página até a seção correspondente.
+- **FR-022**: O item da seção atual MUST ficar destacado no menu recolhível.
+
+**Botões e links**
+
+- **FR-030**: "Ver projetos" MUST levar à tela/seção Projetos.
+- **FR-031**: "Baixar currículo" MUST abrir o currículo em nova aba.
+- **FR-032**: O botão de certificados MUST abrir a pasta do Drive em nova aba.
+- **FR-033**: "Código deste portfólio" MUST abrir em nova aba o repositório público que o autor
+  indicar (PENDENTE: o autor informará qual repositório usar). O código deste portfólio MUST
+  ser enviado para esse repositório antes da entrega. Enquanto o repositório não estiver
+  definido, público e com o código, o link MUST NOT ser exibido (Princípio III).
+- **FR-034**: LinkedIn, GitHub e WhatsApp MUST abrir em nova aba; o e-mail MUST abrir o
+  aplicativo de e-mail com o destinatário preenchido.
+- **FR-035**: Um projeto MUST exibir botão de site apenas se tiver site publicado e botão de
+  código apenas se tiver repositório público, conforme a coluna "Link" de `conteudo.md`.
+- **FR-036**: Todo link que abre em nova aba MUST indicar isso a leitores de tela.
+
+**Projetos**
+
+- **FR-040**: A tela Projetos MUST exibir os seis cartões de `conteudo.md`, cada um com
+  origem, título, descrição, tags e link (se houver), e com a área de imagem definida no
+  item "Projetos" de `conteudo.md`.
+- **FR-041**: No modo computador, o carrossel MUST mostrar três cartões por vez, com setas que
+  deslizam os cartões suavemente e um contador no formato "1–3 de 6".
+- **FR-042**: A seta sem destino MUST ficar desabilitada.
+- **FR-043**: Nos cartões visíveis lado a lado, título, descrição, tags e link MUST começar na
+  mesma altura.
+- **FR-044**: No modo celular, os seis cartões MUST ficar um abaixo do outro, sem setas e sem
+  contador.
+
+**Formulário de contato**
+
+- **FR-050**: O formulário MUST ter os campos Nome, E-mail e Mensagem, todos obrigatórios, com
+  os textos de exemplo de `conteudo.md` e o botão "Enviar mensagem".
+- **FR-051**: O envio MUST fazer a mensagem chegar ao e-mail willamesilvaop@gmail.com, com nome,
+  e-mail e texto do visitante, e permitir responder diretamente ao visitante.
+- **FR-052**: O formulário MUST recusar envio com campo vazio ou e-mail em formato inválido,
+  indicando o problema junto ao campo.
+- **FR-053**: O formulário MUST mostrar, dentro da página e sem janelas de alerta, os estados
+  "enviando", "sucesso" e "erro".
+- **FR-054**: O formulário MUST impedir envio duplicado enquanto um envio está em andamento.
+- **FR-055**: Em caso de erro, os dados digitados MUST ser mantidos; em caso de sucesso, os
+  campos MUST ser limpos.
+- **FR-056**: O formulário MUST ter proteção básica contra envios automatizados (spam) sem
+  exigir etapa extra do visitante.
+
+**Animação de entrada**
+
+- **FR-060**: Na primeira visita no modo computador, sem preferência por menos movimento, o
+  site MUST exibir a
+  sequência: tela preta → feixe branco corta a tela uma vez → samurai com a espada erguida →
+  samurai na pose do corte (mais longa) → mortal com redução de tamanho → pouso no canto
+  inferior direito da Home, espelhando o botão "Ver projetos" → textos da Home surgem aos
+  poucos.
+- **FR-061**: O samurai MUST aparecer sempre nas versões escuras (`p1`–`p6`); as versões
+  claras MUST NOT ser usadas.
+- **FR-062**: A animação MUST NOT ter piscadas, fundo branco no início ou repetição do feixe.
+- **FR-063**: Após o pouso, o samurai MUST permanecer no canto com uma "respiração" sutil e
+  contínua.
+- **FR-064**: Quem já viu a animação no navegador, ou tem "reduzir movimento" ativo, MUST ver
+  a Home direto, com o samurai parado no canto.
+- **FR-066**: No modo celular, o site MUST NOT exibir a animação de entrada nem a
+  "respiração"; a Home MUST aparecer direto com o samurai parado, pequeno, no canto inferior
+  direito da seção Home, sem cobrir textos nem botões.
+- **FR-065**: A animação MUST NOT bloquear o acesso ao conteúdo: menu, links e leitores de
+  tela funcionam durante ela, e o samurai é decorativo (ignorado por leitores de tela).
+
+**Qualidade transversal**
+
+- **FR-070**: O site MUST funcionar de 360px a 1920px sem barra de rolagem horizontal.
+- **FR-071**: Todas as interações MUST ser possíveis por teclado, com foco sempre visível.
+- **FR-072**: Imagens informativas MUST ter texto alternativo; o contraste MUST atender WCAG
+  2.1 AA.
+- **FR-073**: Com "reduzir movimento" ativo, os deslizamentos de tela e de carrossel MUST virar
+  trocas instantâneas.
+
+### Key Entities *(include if feature involves data)*
+
+- **Tela/Seção**: número de ordem (01–07), nome no menu, conteúdo.
+- **Experiência**: período, cargo, empresa, contexto, descrição, tags.
+- **Projeto**: origem e ano, título, descrição, tags, imagem ou texto substituto, link de site
+  (opcional), link de código (opcional).
+- **Grupo de habilidades**: nome do grupo e lista de habilidades.
+- **Formação**: curso, instituição, período, situação/nota.
+- **Certificado em destaque**: descrição e emissor/ano.
+- **Canal de contato**: tipo (e-mail, WhatsApp, LinkedIn, GitHub), texto exibido, destino.
+- **Mensagem de contato**: nome, e-mail, texto; não é armazenada pelo site, apenas entregue
+  por e-mail.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: 100% dos textos, datas, projetos e links exibidos coincidem com
+  `referencias/conteudo.md`, sem nenhum item a mais.
+- **SC-002**: 100% dos botões e links abrem o destino correto, na aba correta, em teste manual
+  de todos eles nos dois modos.
+- **SC-003**: Em 9 larguras testadas (360, 390, 768, 1023, 1024, 1280, 1440, 1680 e 1920px),
+  nenhuma apresenta barra de rolagem horizontal.
+- **SC-004**: Um visitante chega a qualquer uma das sete telas em no máximo 1 clique ou toque
+  a partir de qualquer outra.
+- **SC-005**: 5 de 5 mensagens de teste enviadas pelo formulário chegam ao e-mail do autor em
+  até 5 minutos, e cada envio mostra o resultado ao visitante em até 10 segundos.
+- **SC-006**: O conteúdo da Home pode ser lido e acionado em até 2 segundos após o carregamento
+  numa conexão 4G típica, com ou sem a animação de entrada.
+- **SC-007**: A animação de entrada termina em até 6 segundos e aparece apenas uma vez por
+  navegador no modo computador; com "reduzir movimento" ativo ou no modo celular, aparece 0
+  vezes.
+- **SC-008**: Todas as interações do site podem ser concluídas apenas com o teclado, e a
+  verificação automática de acessibilidade não aponta erros de contraste ou de texto
+  alternativo.
+
+## Assumptions
+
+- "Primeira visita" é registrada no navegador do visitante; limpar os dados do navegador faz a
+  animação tocar de novo.
+- O envio do formulário usa um serviço externo de envio de e-mail configurado por variáveis
+  de ambiente (Princípios IV e VIII); a escolha do serviço fica para o plano.
+- As imagens de Pouso Obras Sociais, UAIfood e WriteIm vêm do site atual
+  (`https://willamesilva.netlify.app/assets/projects/`) e serão otimizadas e incluídas no
+  próprio projeto.
+- O repositório do código deste portfólio ainda não está definido: o autor vai informar qual
+  usar, e só então o código será enviado para lá e o link "Código deste portfólio" ativado.
+  O endereço que aparece em `conteudo.md` não deve ser usado até essa confirmação.
+- O comportamento e o tempo de referência da animação estão em
+  `referencias/intro/samurai-intro.js` (palco 1440×900, duração ≈ 5 s).
+- Fora do escopo: painel administrativo, login, blog e vários idiomas.

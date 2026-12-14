@@ -1,0 +1,21 @@
+# Dependências e build
+node_modules/
+dist/
+coverage/
+*.local
+
+# Variáveis de ambiente (nunca versionar valores reais)
+.env
+.env.*
+!.env.example
+
+# Netlify
+.netlify/
+
+# Sistema/editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Configurações locais do Claude Code
+.claude/settings.local.json

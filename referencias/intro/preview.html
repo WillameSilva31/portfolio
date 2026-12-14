@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prévia da intro do samurai</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#faf7cf;font-family:Arial,sans-serif;color:#333}
+  #page{position:absolute;left:50%;top:50%;width:1440px;height:900px}
+  #page>*{position:absolute;margin:0;white-space:nowrap}
+  nav{left:0;top:0;width:1440px;height:72px;background:#333}
+  .brand{left:80px;top:22px;color:#faf7cf;font:700 22px Papyrus,Georgia,serif}
+  h1{left:160px;top:310px;font:700 56px/1.18 Papyrus,Georgia,serif}
+  .lead{left:160px;top:525px;font-size:20px;line-height:1.45}
+  .btn{top:619px;height:44px;line-height:44px;border:2px solid #333;border-radius:6px;font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+<main id="page">
+  <nav data-intro="4.6"></nav>
+  <span class="brand" data-intro="4.6">Willame Silva</span>
+  <h1 data-intro="5.0">Desenvolvedor Full Stack<br>que leva IA para<br>problemas reais.</h1>
+  <p class="lead" data-intro="5.6">Construo sistemas web de ponta a ponta com React, FastAPI e Java/Spring, e<br>aplico LLMs e RAG em soluções usadas pelo setor portuário do Maranhão.</p>
+  <span class="btn" data-intro="6.1" style="left:160px;width:142px;background:#333;color:#fff">Ver projetos</span>
+  <span class="btn" data-intro="6.1" style="left:322px;width:178px">Baixar currículo</span>
+</main>
+<script>
+  const fit = () => page.style.transform =
+    `translate(-50%,-50%) scale(${Math.min(innerWidth / 1440, innerHeight / 900)})`;
+  addEventListener('resize', fit); fit();
+</script>
+<script src="samurai-intro.js"></script>
+</body>
+</html>
