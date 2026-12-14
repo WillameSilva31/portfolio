@@ -1,6 +1,7 @@
 import { home } from '../../content/home'
 import type { ScreenId } from '../../content/types'
-import { Button } from '../ui/Button'
+import { site } from '../../content/site'
+import { Button, ExternalLinkButton } from '../ui/Button'
 import { screenBase } from './screenStyles'
 
 type Props = { onNavigate: (id: ScreenId) => void }
@@ -20,6 +21,7 @@ export function HomeScreen({ onNavigate }: Props) {
       <p className="max-w-[720px] text-[18px] leading-[1.4] text-muted lg:text-[20px]">{home.subtitle}</p>
       <div className="flex flex-wrap items-center gap-4">
         <Button onClick={() => onNavigate(home.primaryCta.target)}>{home.primaryCta.label}</Button>
+        <ExternalLinkButton href={site.resumeUrl}>{home.secondaryCta.label}</ExternalLinkButton>
       </div>
     </div>
   )
