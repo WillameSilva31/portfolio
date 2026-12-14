@@ -7,7 +7,7 @@ export function AboutScreen() {
   const { photo } = about
   return (
     <div className={`bg-cream ${screenBase}`}>
-      <div className="flex flex-col items-center gap-10 lg:flex-row lg:gap-16 xl:gap-20">
+      <div className="flex flex-col items-center gap-10 lg:flex-row lg:justify-center lg:gap-16 xl:gap-20">
         <img
           src={photo.src}
           alt={photo.alt}

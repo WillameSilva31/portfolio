@@ -53,16 +53,16 @@ export function ProjectCarousel({ title }: Props) {
 
   if (!isDesktop) {
     return (
-      <>
+      <div className="mx-auto flex w-full max-w-[420px] flex-col gap-7">
         {title}
-        <ul data-testid="project-list" className="mx-auto flex w-full max-w-[420px] flex-col gap-6">
+        <ul data-testid="project-list" className="flex w-full flex-col gap-6">
           {projects.map((p) => (
             <li key={p.id} className={`grid ${rows}`}>
               <ProjectCard project={p} />
             </li>
           ))}
         </ul>
-      </>
+      </div>
     )
   }
 
@@ -75,7 +75,7 @@ export function ProjectCarousel({ title }: Props) {
   const last = Math.min(first + PER_PAGE - 1, projects.length)
 
   return (
-    <div className="flex w-full max-w-[1120px] flex-col gap-7">
+    <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-7">
       <div className="flex flex-wrap items-end justify-between gap-4">
         {title}
         <div className="flex items-center gap-3">

@@ -9,3 +9,9 @@ export const screenBase = `flex min-h-full flex-col justify-center ${screenX} ${
 
 /** Largura máxima do conteúdo (janela do carrossel). */
 export const contentWidth = 'w-full max-w-[1120px]'
+
+/**
+ * Bloco de conteúdo das telas Sobre a Contato: centralizado na horizontal, com o título
+ * alinhado à sua borda esquerda e o texto interno à esquerda (spec FR-008).
+ */
+export const screenInner = `mx-auto flex flex-col ${contentWidth}`
