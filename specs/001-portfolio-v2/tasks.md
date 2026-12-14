@@ -41,13 +41,13 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 
 **Purpose**: projeto Vite rodando, testes e lint configurados, sem nenhum segredo no git.
 
-- [ ] T001 Inicializar o git na raiz (`git init`, branch `001-portfolio-v2`) e confirmar que `git check-ignore .env` imprime `.env` e que `.env.example` está sem valores; primeiro commit só com `.gitignore`, `.env.example`, `.specify/`, `.claude/skills/`, `specs/`, `referencias/` e `PROMPTS.md`
-- [ ] T002 Gerar o template Vite `react-ts` numa pasta temporária e copiar para a raiz `package.json`, `index.html`, `vite.config.ts`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `eslint.config.js`, `src/main.tsx`, `src/App.tsx`, `src/vite-env.d.ts` (sem sobrescrever `.gitignore`/`.env*`); remover os arquivos de demonstração (`src/App.css`, `src/assets/react.svg`, `public/vite.svg`); `index.html` com `lang="pt-BR"`
-- [ ] T003 Instalar dependências em `package.json`: `@emailjs/browser`, `@fontsource/shojumaru`, `@fontsource/arimo`, `tailwindcss`, `@tailwindcss/vite`; dev: `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`; scripts `test` (`vitest run`), `test:watch`, `lint`; `"engines": { "node": ">=22" }`
-- [ ] T004 [P] Configurar `vite.config.ts` com os plugins React e Tailwind e o bloco `test` (`environment: 'jsdom'`, `setupFiles: ['tests/setup.ts']`, `globals: true`)
-- [ ] T005 [P] Criar `tests/setup.ts`: `@testing-library/jest-dom`, mock controlável de `matchMedia` (função `setViewportWidth(px)` e `setReducedMotion(bool)`), mock de `IntersectionObserver`, stub de `Element.prototype.scrollIntoView`, limpeza de `localStorage` e de `location.hash` entre testes
-- [ ] T006 [P] Ajustar `eslint.config.js` (regras do template + `react-hooks`) e confirmar `npm run lint` sem erros
-- [ ] T007 [P] Criar `netlify.toml` com `command = "npm run build"`, `publish = "dist"`, `NODE_VERSION = "22"` e cabeçalho `Cache-Control: public, max-age=31536000, immutable` para `/assets/*` (research.md R16)
+- [X] T001 Inicializar o git na raiz (`git init`, branch `001-portfolio-v2`) e confirmar que `git check-ignore .env` imprime `.env` e que `.env.example` está sem valores; primeiro commit só com `.gitignore`, `.env.example`, `.specify/`, `.claude/skills/`, `specs/`, `referencias/` e `PROMPTS.md`
+- [X] T002 Gerar o template Vite `react-ts` numa pasta temporária e copiar para a raiz `package.json`, `index.html`, `vite.config.ts`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `eslint.config.js`, `src/main.tsx`, `src/App.tsx`, `src/vite-env.d.ts` (sem sobrescrever `.gitignore`/`.env*`); remover os arquivos de demonstração (`src/App.css`, `src/assets/react.svg`, `public/vite.svg`); `index.html` com `lang="pt-BR"`
+- [X] T003 Instalar dependências em `package.json`: `@emailjs/browser`, `@fontsource/shojumaru`, `@fontsource/arimo`, `tailwindcss`, `@tailwindcss/vite`; dev: `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`; scripts `test` (`vitest run`), `test:watch`, `lint`; `"engines": { "node": ">=22" }`
+- [X] T004 [P] Configurar `vite.config.ts` com os plugins React e Tailwind e o bloco `test` (`environment: 'jsdom'`, `setupFiles: ['tests/setup.ts']`, `globals: true`)
+- [X] T005 [P] Criar `tests/setup.ts`: `@testing-library/jest-dom`, mock controlável de `matchMedia` (função `setViewportWidth(px)` e `setReducedMotion(bool)`), mock de `IntersectionObserver`, stub de `Element.prototype.scrollIntoView`, limpeza de `localStorage` e de `location.hash` entre testes
+- [X] T006 [P] Ajustar `eslint.config.js` (regras do template + `react-hooks`) e confirmar `npm run lint` sem erros
+- [X] T007 [P] Criar `netlify.toml` com `command = "npm run build"`, `publish = "dist"`, `NODE_VERSION = "22"` e cabeçalho `Cache-Control: public, max-age=31536000, immutable` para `/assets/*` (research.md R16)
 
 **Checkpoint**: `npm run dev` abre uma página em branco sem erros; `npm test` roda (0 testes) e `npm run lint` passa.
 
@@ -59,24 +59,24 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 
 **⚠️ CRITICAL**: nenhuma história começa antes desta fase.
 
-- [ ] T008 Criar `src/index.css` com `@import "tailwindcss"` e `@theme`: cores `ink #333333`, `cream #fffdd0`, `blood #d31717`, `blood-on-dark #ff7070`, `muted #3b3b3b`, `white #ffffff`, `media #edebd9`, `form #fffff2`, `field #999999`, `intro #0a0a0a`; fontes `display` (Shojumaru) e `body` (Arimo); estilos base (`body` creme, texto `ink`, Arimo) e foco visível global (`:focus-visible` com contorno de 3px) conforme `referencias/design.md`
-- [ ] T009 Importar as fontes em `src/main.tsx` (`@fontsource/shojumaru/400.css`, `@fontsource/arimo/400.css`, `@fontsource/arimo/700.css`) e o `src/index.css`
-- [ ] T010 Criar `src/content/types.ts` com todos os tipos de [data-model.md](./data-model.md): `Screen`, `SiteInfo`, `HomeContent`, `AboutContent`, `Experience`, `Project`, `SkillGroup`, `Education`, `ContactChannel`, `ContactContent`, `UiText`
-- [ ] T011 [P] Criar `src/content/screens.ts` com as 7 telas na ordem fixa (data-model.md `Screen.id`, `Screen.number`, `Screen.label`, `Screen.menuLabel`) e a função `paginationLabel(screen)` → `"04 / 07 Projetos"`
-- [ ] T012 [P] Criar `src/content/site.ts` (data-model.md `SiteInfo.ownerName`, `SiteInfo.resumeUrl`, `SiteInfo.certificatesUrl`, `SiteInfo.sourceRepoUrl` = `null`, `SiteInfo.footer`) com os valores de `referencias/conteudo.md`
-- [ ] T013 [P] Criar `src/content/home.ts` e `src/content/about.ts` (data-model.md `HomeContent`, `AboutContent.photo.alt`) copiando os textos de `referencias/conteudo.md`, incluindo o texto alternativo da foto
-- [ ] T014 [P] Criar `src/content/experience.ts` com as 6 experiências na ordem do arquivo (data-model.md `Experience.period`, `Experience.company`, `Experience.tags`)
-- [ ] T015 [P] Criar `src/content/projects.ts` com os 6 projetos (data-model.md `Project.id`, `Project.media`, `Project.links`, `Project.tags`): links só em Tutela F.C (`site`) e UAIfood (`code`); `alt` das imagens vem de "Textos alternativos das imagens" em `conteudo.md`
-- [ ] T016 [P] Criar `src/content/skills.ts` e `src/content/education.ts` (data-model.md `SkillGroup`, `Education`, `certificatesCta`)
-- [ ] T017 [P] Criar `src/content/contact.ts` (LinkedIn em minúsculas; data-model.md `ContactChannel.display`, `ContactChannel.href`, `ContactChannel.newTab`, `ContactContent.form`) e `src/content/uiText.ts` com a seção "Textos de interface" de `referencias/conteudo.md`
-- [ ] T018 Criar `tests/content/content-fidelity.test.ts`: lê `referencias/conteudo.md` e falha se algum texto exportado por `src/content/*.ts` (exceto URLs/ids) não existir nele (espaços normalizados, sem pontuação final de lista); verifica que todos os `href` estão numa lista permitida (spec FR-030 a FR-035)
-- [ ] T019 [P] Gerar `src/assets/images/foto.webp` (quadrado 800×800, recorte rosto e ombros) a partir de `referencias/foto.jpg` com `npx sharp-cli` (sem adicionar ao `package.json`)
-- [ ] T020 [P] Baixar `Pouso.PNG`, `Uaifood.webp` e `WriteIm.webp` de `https://willamesilva.netlify.app/assets/projects/` e gerar `src/assets/projects/{pouso,uaifood,writeim}-480.webp` e `-960.webp` com `npx sharp-cli`
-- [ ] T021 [P] Copiar somente `p1.png`–`p6.png` de `referencias/intro/sprites/` para `src/assets/intro/` (nunca as versões `claro`)
+- [X] T008 Criar `src/index.css` com `@import "tailwindcss"` e `@theme`: cores `ink #333333`, `cream #fffdd0`, `blood #d31717`, `blood-on-dark #ff7070`, `muted #3b3b3b`, `white #ffffff`, `media #edebd9`, `form #fffff2`, `field #999999`, `intro #0a0a0a`; fontes `display` (Shojumaru) e `body` (Arimo); estilos base (`body` creme, texto `ink`, Arimo) e foco visível global (`:focus-visible` com contorno de 3px) conforme `referencias/design.md`
+- [X] T009 Importar as fontes em `src/main.tsx` (`@fontsource/shojumaru/400.css`, `@fontsource/arimo/400.css`, `@fontsource/arimo/700.css`) e o `src/index.css`
+- [X] T010 Criar `src/content/types.ts` com todos os tipos de [data-model.md](./data-model.md): `Screen`, `SiteInfo`, `HomeContent`, `AboutContent`, `Experience`, `Project`, `SkillGroup`, `Education`, `ContactChannel`, `ContactContent`, `UiText`
+- [X] T011 [P] Criar `src/content/screens.ts` com as 7 telas na ordem fixa (data-model.md `Screen.id`, `Screen.number`, `Screen.label`, `Screen.menuLabel`) e a função `paginationLabel(screen)` → `"04 / 07 Projetos"`
+- [X] T012 [P] Criar `src/content/site.ts` (data-model.md `SiteInfo.ownerName`, `SiteInfo.resumeUrl`, `SiteInfo.certificatesUrl`, `SiteInfo.sourceRepoUrl` = `null`, `SiteInfo.footer`) com os valores de `referencias/conteudo.md`
+- [X] T013 [P] Criar `src/content/home.ts` e `src/content/about.ts` (data-model.md `HomeContent`, `AboutContent.photo.alt`) copiando os textos de `referencias/conteudo.md`, incluindo o texto alternativo da foto
+- [X] T014 [P] Criar `src/content/experience.ts` com as 6 experiências na ordem do arquivo (data-model.md `Experience.period`, `Experience.company`, `Experience.tags`)
+- [X] T015 [P] Criar `src/content/projects.ts` com os 6 projetos (data-model.md `Project.id`, `Project.media`, `Project.links`, `Project.tags`): links só em Tutela F.C (`site`) e UAIfood (`code`); `alt` das imagens vem de "Textos alternativos das imagens" em `conteudo.md`
+- [X] T016 [P] Criar `src/content/skills.ts` e `src/content/education.ts` (data-model.md `SkillGroup`, `Education`, `certificatesCta`)
+- [X] T017 [P] Criar `src/content/contact.ts` (LinkedIn em minúsculas; data-model.md `ContactChannel.display`, `ContactChannel.href`, `ContactChannel.newTab`, `ContactContent.form`) e `src/content/uiText.ts` com a seção "Textos de interface" de `referencias/conteudo.md`
+- [X] T018 Criar `tests/content/content-fidelity.test.ts`: lê `referencias/conteudo.md` e falha se algum texto exportado por `src/content/*.ts` (exceto URLs/ids) não existir nele (espaços normalizados, sem pontuação final de lista); verifica que todos os `href` estão numa lista permitida (spec FR-030 a FR-035)
+- [X] T019 [P] Gerar `src/assets/images/foto.webp` (quadrado 800×800, recorte rosto e ombros) a partir de `referencias/foto.jpg` com `npx sharp-cli` (sem adicionar ao `package.json`)
+- [X] T020 [P] Baixar `Pouso.PNG`, `Uaifood.webp` e `WriteIm.webp` de `https://willamesilva.netlify.app/assets/projects/` e gerar `src/assets/projects/{pouso,uaifood,writeim}-480.webp` e `-960.webp` com `npx sharp-cli`
+- [X] T021 [P] Copiar somente `p1.png`–`p6.png` de `referencias/intro/sprites/` para `src/assets/intro/` (nunca as versões `claro`)
 - [x] T022 Cancelada (análise de 14/12/2026): fundo de bambu fora do escopo; o samurai parado usa `src/assets/intro/p6.png` (pose final da referência), sem exportar nada do Figma
-- [ ] T023 [P] Criar `src/hooks/useIsDesktop.ts` (`matchMedia('(min-width: 1024px)')`, reage a mudanças) e `src/hooks/useReducedMotion.ts`
-- [ ] T024 [P] Criar `src/components/ui/Button.tsx` (primário e secundário, medidas de `design.md`), `src/components/ui/Tag.tsx` (variantes clara/escura), `src/components/ui/SectionTitle.tsx` (`h2` Shojumaru 52/36px, `tabIndex={-1}`) e `src/components/ui/ExternalLink.tsx` (`target="_blank"`, `rel="noopener noreferrer"`, texto oculto `uiText.newTab` "(abre em nova aba)")
-- [ ] T025 Substituir `src/App.tsx` por uma página provisória com a navbar `ink` mostrando "Willame Silva" (Shojumaru) e o título da Home (Shojumaru 56) sobre creme, para validar cores e fontes
+- [X] T023 [P] Criar `src/hooks/useIsDesktop.ts` (`matchMedia('(min-width: 1024px)')`, reage a mudanças) e `src/hooks/useReducedMotion.ts`
+- [X] T024 [P] Criar `src/components/ui/Button.tsx` (primário e secundário, medidas de `design.md`), `src/components/ui/Tag.tsx` (variantes clara/escura), `src/components/ui/SectionTitle.tsx` (`h2` Shojumaru 52/36px, `tabIndex={-1}`) e `src/components/ui/ExternalLink.tsx` (`target="_blank"`, `rel="noopener noreferrer"`, texto oculto `uiText.newTab` "(abre em nova aba)")
+- [X] T025 Substituir `src/App.tsx` por uma página provisória com a navbar `ink` mostrando "Willame Silva" (Shojumaru) e o título da Home (Shojumaru 56) sobre creme, para validar cores e fontes
 
 **Checkpoint**: `npm test` passa (fidelidade do conteúdo); `npm run dev` mostra marca e título com as fontes e cores corretas — base demonstrável.
 
