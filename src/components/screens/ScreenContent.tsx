@@ -1,5 +1,6 @@
 import type { ScreenId } from '../../content/types'
 import { ContactChannels } from '../contact/ContactChannels'
+import { ContactForm } from '../contact/ContactForm'
 import { AboutScreen } from './AboutScreen'
 import { ContactScreen } from './ContactScreen'
 import { EducationScreen } from './EducationScreen'
@@ -26,6 +27,6 @@ export function ScreenContent({ id, onNavigate }: Props) {
     case 'formacao':
       return <EducationScreen />
     case 'contato':
-      return <ContactScreen channels={<ContactChannels />} />
+      return <ContactScreen channels={<ContactChannels />} form={<ContactForm />} />
   }
 }
