@@ -69,6 +69,11 @@
     outline-offset: 3px;
   }
 
+  /* Títulos recebem foco só para leitores de tela; não são controles. */
+  [data-screen-title]:focus {
+    outline: none;
+  }
+
   ::placeholder {
     color: rgb(59 59 59 / 0.75);
     opacity: 1;
