@@ -1,4 +1,6 @@
 import { education } from '../../content/education'
+import { site } from '../../content/site'
+import { ExternalLink } from '../ui/ExternalLink'
 import { SectionTitle } from '../ui/SectionTitle'
 import { contentWidth, screenBase } from './screenStyles'
 
@@ -28,6 +30,9 @@ export function EducationScreen() {
               ))}
             </ul>
           </div>
+          <ExternalLink href={site.certificatesUrl} className="self-start text-[15px] leading-[1.4] font-bold text-ink underline-offset-4 hover:underline">
+            {education.certificatesCta}
+          </ExternalLink>
         </div>
       </div>
     </div>
