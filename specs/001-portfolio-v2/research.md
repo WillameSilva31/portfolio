@@ -121,7 +121,7 @@ Context ficou como NEEDS CLARIFICATION.
 
 ## R11. Animação de entrada (adaptação de `samurai-intro.js`)
 
-- **Decisão**: portar `referencias/intro/samurai-intro.js` para `src/intro/samuraiIntro.ts`
+- **Decisão**: portar `referencias/intro/samurai-intro.js` para `src/intro/playSamuraiIntro.ts`
   como função `playSamuraiIntro({ onTextReveal, onDone })` que devolve uma função de limpeza,
   preservando a coreografia, os tempos (≈4,5 s até o pouso) e o palco de referência
   1440×900. Ajustes em relação à referência:

@@ -35,11 +35,11 @@ Toca somente quando **todas** as condições valem:
 A chave `samuraiIntroVista` é gravada **quando a animação começa**. `?t=<segundos>`
 (congelar quadro) só existe em desenvolvimento (`import.meta.env.DEV`).
 
-## API da animação (`src/intro/samuraiIntro.ts`)
+## API da animação (`src/intro/playSamuraiIntro.ts`)
 
 ```ts
 type IntroOptions = {
-  target: { x: number; y: number; width: number; height: number }; // caixa final do samurai, em px da janela
+  getTarget: () => { x: number; y: number; width: number; height: number }; // caixa final do samurai, em px da janela (lida a cada quadro, para acompanhar o redimensionamento)
   onTextReveal: () => void;   // chamado no pouso (~4,5 s): textos da Home começam a surgir
   onDone: () => void;         // chamado ao fim: sobreposto removido, samurai "respirando" assume
 };
@@ -71,8 +71,8 @@ function playSamuraiIntro(opts: IntroOptions): () => void; // devolve função d
 - Sobreposto com `aria-hidden="true"` e `pointer-events: none`; conteúdo da Home no DOM desde
   o início (só `opacity`), navegável por Tab e leitor de tela durante a animação.
 - Sprites pré-carregados apenas quando `shouldPlayIntro` é verdadeiro.
-- Redimensionar durante a animação recalcula o palco; mudar para celular encerra a animação
-  e mostra o estado final.
+- Redimensionar durante a animação recalcula a posição final; a animação não é iniciada nem
+  interrompida pelo redimensionamento (spec › Casos-limite).
 
 ## Samurai parado ("respirando")
 
