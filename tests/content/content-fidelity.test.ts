@@ -73,11 +73,13 @@ describe('destinos dos links (FR-030 a FR-035)', () => {
     'https://wa.me/5598982221376',
     'https://linkedin.com/in/willamesilvadev',
     'https://github.com/WillameSilva31',
+    'https://github.com/WillameSilva31/portfolio',
   ])
 
   const hrefs = [
     site.resumeUrl,
     site.certificatesUrl,
+    ...(site.sourceRepoUrl ? [site.sourceRepoUrl] : []),
     ...contact.channels.map((c) => c.href),
     ...projects.flatMap((p) => [p.links.site, p.links.code]).filter((h): h is string => Boolean(h)),
   ]
@@ -91,7 +93,7 @@ describe('destinos dos links (FR-030 a FR-035)', () => {
     expect(projects.filter((p) => p.links.code).map((p) => p.title)).toEqual(['UAIfood'])
   })
 
-  it('o link do código deste portfólio fica oculto até o autor informar o repositório', () => {
-    expect(site.sourceRepoUrl).toBeNull()
+  it('o link do código deste portfólio aponta para o repositório informado pelo autor', () => {
+    expect(site.sourceRepoUrl).toBe('https://github.com/WillameSilva31/portfolio')
   })
 })

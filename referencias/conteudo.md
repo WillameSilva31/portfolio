@@ -109,7 +109,7 @@ Rodapé: © 2026 Willame Silva Oliveira Filho · Tijolo por tijolo. 🧱
 ## Links externos
 - Certificados (pasta no Drive): https://drive.google.com/drive/folders/1uCLxlQ3Y3JfNJSDtWRPXsOw4WggxJZGs?usp=drive_link
 - Currículo: https://drive.google.com/file/d/113o4rrbEw_uus8nwIb4vufei3Uo5yiZg/view?usp=sharing
-- Código deste portfólio: https://github.com/WillameSilva31/portfolio (repositório público, ainda vazio: enviar o código para ele)
+- Código deste portfólio: https://github.com/WillameSilva31/portfolio (repositório público, confirmado pelo autor em 14/12/2026)
 
 ## Textos de interface (aprovados em 14/12/2026)
 Mensagens e rótulos que não aparecem no Figma, mas são necessários para o formulário e a acessibilidade.

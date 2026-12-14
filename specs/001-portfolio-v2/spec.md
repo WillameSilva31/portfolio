@@ -347,7 +347,7 @@ no sistema.
 - **FR-031**: "Baixar currículo" MUST abrir o currículo em nova aba.
 - **FR-032**: O botão de certificados MUST abrir a pasta do Drive em nova aba.
 - **FR-033**: "Código deste portfólio" MUST abrir em nova aba o repositório público que o autor
-  indicar (PENDENTE: o autor informará qual repositório usar). O código deste portfólio MUST
+  indicar: https://github.com/WillameSilva31/portfolio (confirmado pelo autor em 14/12/2026). O código deste portfólio MUST
   ser enviado para esse repositório antes da entrega. Enquanto o repositório não estiver
   definido, público e com o código, o link MUST NOT ser exibido (Princípio III).
 - **FR-034**: LinkedIn, GitHub e WhatsApp MUST abrir em nova aba; o e-mail MUST abrir o

@@ -44,22 +44,22 @@ describe.each([
     newTab(/Código no GitHub/, 'https://github.com/WillameSilva31/cardapio')
   })
 
-  it('"Código deste portfólio" fica oculto enquanto o repositório não for informado', () => {
+  it('"Código deste portfólio" abre o repositório em nova aba', () => {
     setViewportWidth(width)
     render(<App />)
-    expect(screen.queryByRole('link', { name: /Código deste portfólio/ })).toBeNull()
+    newTab(/Código deste portfólio/, 'https://github.com/WillameSilva31/portfolio')
   })
 })
 
-describe('"Código deste portfólio" com repositório informado', () => {
+describe('"Código deste portfólio" sem repositório', () => {
   const original = site.sourceRepoUrl
   afterEach(() => {
     site.sourceRepoUrl = original
   })
 
-  it('aparece no rodapé e abre em nova aba', () => {
-    site.sourceRepoUrl = 'https://github.com/exemplo/repo'
+  it('fica oculto quando sourceRepoUrl é null', () => {
+    site.sourceRepoUrl = null
     render(<ContactScreen />)
-    newTab(/Código deste portfólio/, 'https://github.com/exemplo/repo')
+    expect(screen.queryByRole('link', { name: /Código deste portfólio/ })).toBeNull()
   })
 })
