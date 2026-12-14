@@ -7,6 +7,33 @@
     <title>Willame Silva</title>
   </head>
   <body>
+    <!--
+      Cobertura preta do primeiro quadro da animação de entrada (contracts/intro.md).
+      As condições MUST ser as mesmas de src/intro/shouldPlayIntro.ts; ao mudar uma, mude a outra.
+      É só visual: aria-hidden e pointer-events none. SamuraiIntro a remove.
+    -->
+    <script>
+      (function () {
+        try {
+          var h = location.hash;
+          var seen = false;
+          try { seen = localStorage.getItem('samuraiIntroVista') === '1'; } catch (e) {}
+          var play =
+            matchMedia('(min-width: 1024px)').matches &&
+            (h === '' || h === '#' || h === '#home') &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            (!seen || new URLSearchParams(location.search).has('intro'));
+          if (!play) return;
+          var c = document.createElement('div');
+          c.id = 'intro-cover';
+          c.setAttribute('aria-hidden', 'true');
+          c.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#0a0a0a;pointer-events:none';
+          document.body.appendChild(c);
+          // Segurança: se o app não assumir (ex.: erro ao carregar), o conteúdo aparece em 4 s.
+          setTimeout(function () { c.remove(); }, 4000);
+        } catch (e) {}
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
