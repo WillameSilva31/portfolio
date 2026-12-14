@@ -125,15 +125,15 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 
 ### Tests for User Story 2
 
-- [ ] T045 [P] [US2] Escrever `tests/links/links.test.tsx`: `href`, `target="_blank"` e `rel` de currículo, certificados, LinkedIn, GitHub, WhatsApp (`https://wa.me/5598982221376`) e projetos; e-mail como `mailto:` sem nova aba; só Tutela F.C e UAIfood com botão de projeto; "Código deste portfólio" ausente com `sourceRepoUrl: null` e presente quando preenchido; textos ocultos "(abre em nova aba)"
+- [X] T045 [P] [US2] Escrever `tests/links/links.test.tsx`: `href`, `target="_blank"` e `rel` de currículo, certificados, LinkedIn, GitHub, WhatsApp (`https://wa.me/5598982221376`) e projetos; e-mail como `mailto:` sem nova aba; só Tutela F.C e UAIfood com botão de projeto; "Código deste portfólio" ausente com `sourceRepoUrl: null` e presente quando preenchido; textos ocultos "(abre em nova aba)"
 
 ### Implementation for User Story 2
 
-- [ ] T046 [P] [US2] Adicionar o botão secundário "Baixar currículo" (`ExternalLink` para data-model.md `SiteInfo.resumeUrl`) em `src/components/screens/HomeScreen.tsx`
-- [ ] T047 [P] [US2] Adicionar o link "Para ver todos os certificados, basta clicar aqui ↑" (data-model.md `SiteInfo.certificatesUrl`) em `src/components/screens/EducationScreen.tsx`
-- [ ] T048 [P] [US2] Criar `src/components/contact/ContactChannels.tsx` (rótulo em negrito + valor; data-model.md `ContactChannel.href`, `ContactChannel.newTab`) e encaixá-lo em `src/components/screens/ContactScreen.tsx`
-- [ ] T049 [P] [US2] Adicionar a linha de link em `src/components/projects/ProjectCard.tsx` ("Ver site"/"Código no GitHub", Arimo Bold 15) renderizada só quando data-model.md `Project.links` tiver o destino
-- [ ] T050 [US2] Renderizar no rodapé de `src/components/screens/ContactScreen.tsx` o link "Código deste portfólio" somente se data-model.md `SiteInfo.sourceRepoUrl` não for `null` (spec FR-033)
+- [X] T046 [P] [US2] Adicionar o botão secundário "Baixar currículo" (`ExternalLink` para data-model.md `SiteInfo.resumeUrl`) em `src/components/screens/HomeScreen.tsx`
+- [X] T047 [P] [US2] Adicionar o link "Para ver todos os certificados, basta clicar aqui ↑" (data-model.md `SiteInfo.certificatesUrl`) em `src/components/screens/EducationScreen.tsx`
+- [X] T048 [P] [US2] Criar `src/components/contact/ContactChannels.tsx` (rótulo em negrito + valor; data-model.md `ContactChannel.href`, `ContactChannel.newTab`) e encaixá-lo em `src/components/screens/ContactScreen.tsx`
+- [X] T049 [P] [US2] Adicionar a linha de link em `src/components/projects/ProjectCard.tsx` ("Ver site"/"Código no GitHub", Arimo Bold 15) renderizada só quando data-model.md `Project.links` tiver o destino
+- [X] T050 [US2] Renderizar no rodapé de `src/components/screens/ContactScreen.tsx` o link "Código deste portfólio" somente se data-model.md `SiteInfo.sourceRepoUrl` não for `null` (spec FR-033)
 - [ ] T051 [US2] Rodar `npm test` e clicar em cada link da tabela quickstart.md › US2 nos dois modos; commit
 
 **Checkpoint**: US1 + US2 funcionando — todos os destinos verificados.
