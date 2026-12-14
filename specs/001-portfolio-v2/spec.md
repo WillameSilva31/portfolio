@@ -57,6 +57,16 @@ cores, fontes e hierarquia nas telas v2 do Figma; imagens do samurai em
   propostas do plano, registradas em `referencias/conteudo.md` (seção "Textos de interface").
 - Q: Textos antigos no frame Intro do Figma? → A: Usar apenas a v2 (`conteudo.md`).
 
+### Session 2026-12-14 (análise de consistência)
+
+- Q: Textos alternativos das imagens não existem em `conteudo.md`? → A: Aprovados e
+  registrados em `conteudo.md` ("Textos alternativos das imagens").
+- Q: Grafia do LinkedIn? → A: Minúsculas, no texto e no endereço:
+  `https://linkedin.com/in/willamesilvadev`.
+- Q: Quantos envios reais validam o formulário? → A: 2 (um local e um no site publicado).
+- Q: Limite de tamanho da mensagem? → A: 5000 caracteres (Nome 100, E-mail 254).
+- Q: Fundo de bambu da Home? → A: Fica fora; a Home usa só o fundo creme.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Conhecer o trabalho navegando pelas sete telas (Priority: P1)
@@ -135,7 +145,7 @@ abertura listados abaixo.
    **Then** o repositório público indicado pelo autor (ver FR-033) abre em nova aba e mostra o
    código deste portfólio.
 5. **Given** a tela Contato, **When** o visitante clica no LinkedIn, **Then**
-   https://linkedin.com/in/WillameSilvaDev abre em nova aba; **When** clica no GitHub,
+   https://linkedin.com/in/willamesilvadev abre em nova aba; **When** clica no GitHub,
    **Then** https://github.com/WillameSilva31 abre em nova aba.
 6. **Given** a tela Contato, **When** o visitante clica no e-mail, **Then** o aplicativo de
    e-mail do visitante abre com o destinatário willamesilvaop@gmail.com preenchido.
@@ -274,7 +284,9 @@ no sistema.
   mas o site continua funcionando.
 - Menu recolhível aberto no celular: fecha com Esc, ao tocar num item ou no botão de fechar,
   e o foco volta ao botão do menu.
-- Mensagem do formulário muito longa ou com caracteres especiais/emoji: é enviada sem perda.
+- Mensagem do formulário com caracteres especiais/emoji: é enviada sem perda. Os campos têm
+  limite de tamanho (Nome 100, E-mail 254, Mensagem 5000 caracteres); o campo não aceita
+  digitar além do limite.
 - Altura de janela pequena no modo computador (ex.: 1366×600): a tela que não couber rola na
   vertical, sem cortar conteúdo.
 
@@ -288,7 +300,8 @@ no sistema.
   Habilidades, Formação e Contato, com os textos de `referencias/conteudo.md` exatamente como
   estão.
 - **FR-002**: O layout, as cores (`#333333`, `#fffdd0`, `#d31717`) e as fontes (Shojumaru nos
-  títulos, Arimo no texto) MUST seguir as telas v2 do Figma (só os frames com prefixo `v2`),
+  títulos, Arimo no texto) MUST seguir as telas v2 do Figma (só os frames com prefixo `v2`,
+  sem o fundo de bambu da Home),
   com estes ajustes de contraste aprovados pelo autor: texto vermelho sobre fundo `#333333`
   usa `#ff7070`; o texto de exemplo dos campos usa 75% de opacidade.
 - **FR-003**: A tela Sobre MUST exibir a foto `referencias/foto.jpg` em formato redondo,
@@ -301,7 +314,7 @@ no sistema.
   botão para a pasta de certificados.
 - **FR-007**: A tela Contato MUST exibir o texto "Vamos conversar?", os quatro canais de
   contato, o formulário e o rodapé "© 2026 Willame Silva Oliveira Filho · Tijolo por tijolo. 🧱"
-  com o link "Código deste portfólio".
+  com o link "Código deste portfólio" exibido conforme FR-033.
 
 **Navegação (modo computador)**
 
@@ -363,7 +376,8 @@ no sistema.
 - **FR-051**: O envio MUST fazer a mensagem chegar ao e-mail willamesilvaop@gmail.com, com nome,
   e-mail e texto do visitante, e permitir responder diretamente ao visitante.
 - **FR-052**: O formulário MUST recusar envio com campo vazio ou e-mail em formato inválido,
-  indicando o problema junto ao campo.
+  indicando o problema junto ao campo, e MUST limitar o tamanho dos campos (Nome 100,
+  E-mail 254, Mensagem 5000 caracteres).
 - **FR-053**: O formulário MUST mostrar, dentro da página e sem janelas de alerta, os estados
   "enviando", "sucesso" e "erro".
 - **FR-054**: O formulário MUST impedir envio duplicado enquanto um envio está em andamento.
@@ -387,11 +401,11 @@ no sistema.
   contínua.
 - **FR-064**: Quem já viu a animação no navegador, ou tem "reduzir movimento" ativo, MUST ver
   a Home direto, com o samurai parado no canto.
+- **FR-065**: A animação MUST NOT bloquear o acesso ao conteúdo: menu, links e leitores de
+  tela funcionam durante ela, e o samurai é decorativo (ignorado por leitores de tela).
 - **FR-066**: No modo celular, o site MUST NOT exibir a animação de entrada nem a
   "respiração"; a Home MUST aparecer direto com o samurai parado, pequeno, no canto inferior
   direito da seção Home, sem cobrir textos nem botões.
-- **FR-065**: A animação MUST NOT bloquear o acesso ao conteúdo: menu, links e leitores de
-  tela funcionam durante ela, e o samurai é decorativo (ignorado por leitores de tela).
 
 **Qualidade transversal**
 
@@ -427,7 +441,7 @@ no sistema.
   nenhuma apresenta barra de rolagem horizontal.
 - **SC-004**: Um visitante chega a qualquer uma das sete telas em no máximo 1 clique ou toque
   a partir de qualquer outra.
-- **SC-005**: 5 de 5 mensagens de teste enviadas pelo formulário chegam ao e-mail do autor em
+- **SC-005**: 2 de 2 mensagens de teste reais (uma local, uma no site publicado) chegam ao e-mail do autor em
   até 5 minutos, e cada envio mostra o resultado ao visitante em até 10 segundos.
 - **SC-006**: O conteúdo da Home pode ser lido e acionado em até 2 segundos após o carregamento
   numa conexão 4G típica, com ou sem a animação de entrada.

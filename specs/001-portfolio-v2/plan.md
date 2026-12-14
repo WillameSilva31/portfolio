@@ -77,11 +77,17 @@ spec (FR-002, FR-010), em `design.md` e em Complexity Tracking.
 - **A4 – Textos de interface**: mensagens do formulário e rótulos acessíveis aprovados e
   registrados em `referencias/conteudo.md` ("Textos de interface").
 - **A5 – Somente v2**: textos antigos do frame Intro ignorados; vale `conteudo.md`.
+- **A6 – Sem fundo de bambu** (análise de 14/12/2026): a Home usa só o fundo creme; o samurai
+  parado usa o sprite `p6.png`; nada é exportado do Figma.
+- **A7 – Textos alternativos e LinkedIn**: textos alternativos das imagens aprovados em
+  `conteudo.md`; LinkedIn em minúsculas (`linkedin.com/in/willamesilvadev`).
+- **A8 – Formulário**: limites de 100/254/5000 caracteres (Nome/E-mail/Mensagem) via
+  `maxLength`; validação real com 2 envios (local e publicado).
 
 ### Re-check pós-design (Fase 1)
 
 Revisado após data-model, contratos e quickstart: nenhum novo princípio afetado; nenhuma
-dependência adicional; ajustes A1–A5 aprovados. ✅
+dependência adicional; ajustes A1–A8 aprovados. ✅
 
 ## Project Structure
 
@@ -159,7 +165,7 @@ specs/001-portfolio-v2/
 │   │   └── sendContactMessage.ts   # único ponto que conhece o EmailJS
 │   └── assets/
 │       ├── intro/p1.png … p6.png   # só os sprites escuros
-│       ├── images/bamboo.webp · samurai-idle.webp · foto.webp
+│       ├── images/foto.webp        # sem fundo de bambu; samurai parado = intro/p6.png
 │       └── projects/pouso-*.webp · uaifood-*.webp · writeim-*.webp
 └── tests/
     ├── setup.ts                # jest-dom, mocks de matchMedia/IO/localStorage

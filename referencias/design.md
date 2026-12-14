@@ -136,15 +136,15 @@ Letter-spacing 0 em tudo; sem caixa alta forçada.
 ## Telas
 
 ### 00 · Intro (animação, só computador)
-Mesma composição da Home, com camadas: fundo de bambu (opacidade 14%), dois blocos pretos
+Mesma composição da Home (o fundo de bambu do Figma não é usado), com camadas: dois blocos pretos
 `#0a0a0a` (metades superior e inferior separadas pela diagonal do corte), feixe branco (traço
 6px com brilho), seis poses do samurai 600×500 centradas (x 420, y 200) e a pose final no
 canto. Os textos e a paginação começam com opacidade 0. A coreografia e os tempos estão em
 `referencias/intro/samurai-intro.js`.
 
 ### 01 · Home (fundo `#fffdd0`)
-- Fundo de bambu (imagem 1024×1024, preenchendo a área do conteúdo, **opacidade 18%**,
-  inclui os ideogramas decorativos no canto inferior direito).
+- ~~Fundo de bambu~~ (existe no Figma, a 18%, com ideogramas): **fora do escopo** por decisão
+  do autor (14/12/2026). A Home usa só o fundo creme.
 - Bloco de texto alinhado à esquerda (x 160), centralizado na vertical, gap 24:
   linha de apoio (y≈192) → título 56px (largura ~1026) → subtítulo 20px (largura 720) →
   botões.
@@ -197,12 +197,11 @@ canto. Os textos e a paginação começam com opacidade 0. A coreografia e os te
 - Samurai parado, pequeno (~140px de largura), no canto inferior direito da seção Home, sem
   sobrepor texto nem botões.
 
-## Recursos visuais a exportar do Figma (na implementação)
+## Recursos visuais (na implementação)
 
 | Recurso | Origem | Observação |
 |---|---|---|
-| Fundo de bambu | `Fundo bambu` (1024×1024) | exportar PNG/WebP; aplicar opacidade 18% (Home) |
-| Samurai parado | `Samurai · canto` (600×500) | deve ser o sprite escuro `p6`; conferir |
+| Samurai parado | sprite `referencias/intro/sprites/p6.png` | pose final da referência; nada é exportado do Figma |
 | Foto | `referencias/foto.jpg` | recorte circular no rosto e ombros |
 | Imagens de projetos | site atual (`Pouso.PNG`, `Uaifood.webp`, `WriteIm.webp`) | iguais às do Figma (800×509/560) |
 
@@ -221,4 +220,7 @@ canto. Os textos e a paginação começam com opacidade 0. A coreografia e os te
    Sobre creme continua `#d31717`.
 5. **Placeholder**: `#3b3b3b` a 55% sobre branco dá ~3,1:1. **Decisão**: 75% (~5:1).
 
-Token adicional: `destaque-escuro = #ff7070` (vermelho para uso sobre `#333333`).
+Token adicional: `blood-on-dark = #ff7070` (vermelho para uso sobre `#333333`; mesmo nome
+no código).
+6. **Fundo de bambu**: fora do escopo (decisão do autor, 14/12/2026).
+7. **LinkedIn**: exibido e linkado em minúsculas, `linkedin.com/in/willamesilvadev`.

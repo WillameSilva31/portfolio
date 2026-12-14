@@ -64,16 +64,16 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 - [ ] T010 Criar `src/content/types.ts` com todos os tipos de [data-model.md](./data-model.md): `Screen`, `SiteInfo`, `HomeContent`, `AboutContent`, `Experience`, `Project`, `SkillGroup`, `Education`, `ContactChannel`, `ContactContent`, `UiText`
 - [ ] T011 [P] Criar `src/content/screens.ts` com as 7 telas na ordem fixa (data-model.md `Screen.id`, `Screen.number`, `Screen.label`, `Screen.menuLabel`) e a função `paginationLabel(screen)` → `"04 / 07 Projetos"`
 - [ ] T012 [P] Criar `src/content/site.ts` (data-model.md `SiteInfo.ownerName`, `SiteInfo.resumeUrl`, `SiteInfo.certificatesUrl`, `SiteInfo.sourceRepoUrl` = `null`, `SiteInfo.footer`) com os valores de `referencias/conteudo.md`
-- [ ] T013 [P] Criar `src/content/home.ts` e `src/content/about.ts` (data-model.md `HomeContent`, `AboutContent.photo.alt`) copiando os textos de `referencias/conteudo.md`
+- [ ] T013 [P] Criar `src/content/home.ts` e `src/content/about.ts` (data-model.md `HomeContent`, `AboutContent.photo.alt`) copiando os textos de `referencias/conteudo.md`, incluindo o texto alternativo da foto
 - [ ] T014 [P] Criar `src/content/experience.ts` com as 6 experiências na ordem do arquivo (data-model.md `Experience.period`, `Experience.company`, `Experience.tags`)
-- [ ] T015 [P] Criar `src/content/projects.ts` com os 6 projetos (data-model.md `Project.id`, `Project.media`, `Project.links`, `Project.tags`): links só em Tutela F.C (`site`) e UAIfood (`code`)
+- [ ] T015 [P] Criar `src/content/projects.ts` com os 6 projetos (data-model.md `Project.id`, `Project.media`, `Project.links`, `Project.tags`): links só em Tutela F.C (`site`) e UAIfood (`code`); `alt` das imagens vem de "Textos alternativos das imagens" em `conteudo.md`
 - [ ] T016 [P] Criar `src/content/skills.ts` e `src/content/education.ts` (data-model.md `SkillGroup`, `Education`, `certificatesCta`)
-- [ ] T017 [P] Criar `src/content/contact.ts` (data-model.md `ContactChannel.display`, `ContactChannel.href`, `ContactChannel.newTab`, `ContactContent.form`) e `src/content/uiText.ts` com a seção "Textos de interface" de `referencias/conteudo.md`
+- [ ] T017 [P] Criar `src/content/contact.ts` (LinkedIn em minúsculas; data-model.md `ContactChannel.display`, `ContactChannel.href`, `ContactChannel.newTab`, `ContactContent.form`) e `src/content/uiText.ts` com a seção "Textos de interface" de `referencias/conteudo.md`
 - [ ] T018 Criar `tests/content/content-fidelity.test.ts`: lê `referencias/conteudo.md` e falha se algum texto exportado por `src/content/*.ts` (exceto URLs/ids) não existir nele (espaços normalizados, sem pontuação final de lista); verifica que todos os `href` estão numa lista permitida (spec FR-030 a FR-035)
 - [ ] T019 [P] Gerar `src/assets/images/foto.webp` (quadrado 800×800, recorte rosto e ombros) a partir de `referencias/foto.jpg` com `npx sharp-cli` (sem adicionar ao `package.json`)
 - [ ] T020 [P] Baixar `Pouso.PNG`, `Uaifood.webp` e `WriteIm.webp` de `https://willamesilva.netlify.app/assets/projects/` e gerar `src/assets/projects/{pouso,uaifood,writeim}-480.webp` e `-960.webp` com `npx sharp-cli`
 - [ ] T021 [P] Copiar somente `p1.png`–`p6.png` de `referencias/intro/sprites/` para `src/assets/intro/` (nunca as versões `claro`)
-- [ ] T022 [P] Exportar do Figma, em modo somente leitura, a imagem "Fundo bambu" para `src/assets/images/bamboo.webp` (≤ 120 KB) e conferir se "Samurai · canto" é igual a `p6.png`; se for diferente, exportar como `src/assets/images/samurai-idle.webp`
+- [x] T022 Cancelada (análise de 14/12/2026): fundo de bambu fora do escopo; o samurai parado usa `src/assets/intro/p6.png` (pose final da referência), sem exportar nada do Figma
 - [ ] T023 [P] Criar `src/hooks/useIsDesktop.ts` (`matchMedia('(min-width: 1024px)')`, reage a mudanças) e `src/hooks/useReducedMotion.ts`
 - [ ] T024 [P] Criar `src/components/ui/Button.tsx` (primário e secundário, medidas de `design.md`), `src/components/ui/Tag.tsx` (variantes clara/escura), `src/components/ui/SectionTitle.tsx` (`h2` Shojumaru 52/36px, `tabIndex={-1}`) e `src/components/ui/ExternalLink.tsx` (`target="_blank"`, `rel="noopener noreferrer"`, texto oculto `uiText.newTab` "(abre em nova aba)")
 - [ ] T025 Substituir `src/App.tsx` por uma página provisória com a navbar `ink` mostrando "Willame Silva" (Shojumaru) e o título da Home (Shojumaru 56) sobre creme, para validar cores e fontes
@@ -100,7 +100,7 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 - [ ] T030 [P] [US1] Criar `src/components/layout/Navbar.tsx` (72px, padding 80px, gap 36px): marca → Home, links com `aria-current="page"` e texto ativo `blood-on-dark`, botão Contato vermelho com sublinhado `blood-on-dark` de 2px quando ativo (spec FR-010)
 - [ ] T031 [P] [US1] Criar `src/components/layout/MobileMenu.tsx`: navbar 64px, botão "Abrir menu"/"Fechar menu" (`uiText`), painel `ink` com os sete itens, item ativo `blood-on-dark`, `Esc` e retorno de foco
 - [ ] T032 [P] [US1] Criar `src/components/layout/Pagination.tsx`: pílula `ink` raio 30, setas com `aria-label` "Tela anterior"/"Próxima tela", texto de `paginationLabel`, botões `disabled` nas pontas, região `aria-live="polite"`
-- [ ] T033 [P] [US1] Criar `src/components/screens/HomeScreen.tsx`: fundo de bambu a 18%, linha de apoio, título, subtítulo e botão "Ver projetos" (prop `onNavigate('projetos')`), layout de `design.md` (x 160, centralizado na vertical; celular 36–44px)
+- [ ] T033 [P] [US1] Criar `src/components/screens/HomeScreen.tsx` (fundo creme, sem bambu): linha de apoio, título, subtítulo e botão "Ver projetos" que leva à tela Projetos (data-model.md `HomeContent.primaryCta.target` = `projetos`, via prop `onNavigate`), layout de `design.md` (x 160, centralizado na vertical; celular 36–44px)
 - [ ] T034 [P] [US1] Criar `src/components/screens/AboutScreen.tsx`: foto circular 400px (240px no celular) com sombra e `alt` (data-model.md `AboutContent.photo.alt`), título e dois parágrafos
 - [ ] T035 [P] [US1] Criar `src/components/screens/ExperienceScreen.tsx` com o item de experiência (borda superior 20%, grade 3×2 no computador, 1–2 colunas no celular)
 - [ ] T036 [P] [US1] Criar `src/components/projects/ProjectCard.tsx` (357px, raio 12, sombra): mídia `label` sobre `ink` ou imagem `fit` sobre `media` com `srcset` 480/960, `loading="lazy"`, `width`/`height` (data-model.md `Project.media`); origem, título, descrição e tags (sem botões de link ainda)
@@ -175,10 +175,10 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 
 - [ ] T058 [P] [US4] Criar `src/services/sendContactMessage.ts` conforme [contracts/contact-email.md](./contracts/contact-email.md): lê `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`; retorna `{ ok }` ou `{ ok: false, reason: 'config' | 'network' | 'rejected' }`; timeout de 15 s; nunca lança exceção
 - [ ] T059 [P] [US4] Criar `src/services/validateContactMessage.ts` com as regras de data-model.md `ContactMessage.name`, `ContactMessage.email`, `ContactMessage.message` e `ContactMessage.company`, devolvendo erros por campo com os textos de `uiText`
-- [ ] T060 [US4] Criar `src/components/contact/ContactForm.tsx` com o visual de `design.md` (cartão `form` 520px, raio 16, campos brancos com borda `field`, placeholder a 75%, botão de largura total), `label` ligados aos campos, `autocomplete`, e o campo isca oculto `company` (data-model.md `ContactMessage.company`)
+- [ ] T060 [US4] Criar `src/components/contact/ContactForm.tsx` com o visual de `design.md` (cartão `form` 520px, raio 16, campos brancos com borda `field`, placeholder a 75%, botão de largura total), `label` ligados aos campos, `autocomplete`, `maxLength` de data-model.md `ContactMessage.name` (100), `ContactMessage.email` (254) e `ContactMessage.message` (5000), e o campo isca oculto `company` (data-model.md `ContactMessage.company`)
 - [ ] T061 [US4] Implementar em `src/components/contact/ContactForm.tsx` a máquina de estados data-model.md `FormStatus` (`idle → sending → success | error`): bloqueio de duplo envio, `aria-invalid`/`aria-describedby`, foco no primeiro campo inválido, mensagens de `uiText` em `role="status"`/`role="alert"`, campos mantidos no erro e limpos no sucesso
 - [ ] T062 [US4] Encaixar `ContactForm` na coluna direita de `src/components/screens/ContactScreen.tsx` (empilhado no celular)
-- [ ] T063 [US4] Autor confirma no painel do EmailJS: destinatário `willamesilvaop@gmail.com`, Reply-To `{{email}}`, domínios permitidos com `localhost`; depois rodar quickstart.md › US4 passos 1–4 (envio real em `npm run preview` e teste offline) e registrar o resultado; commit
+- [ ] T063 [US4] Painel do EmailJS (verificado em 14/12/2026: Reply-To `{{email}}` ✅; parâmetros `name`/`email`/`message` ✅; nenhum domínio restrito ainda; "To Email" trocado de hotmail para `willamesilvaop@gmail.com` em 14/12/2026, com autorização do autor ✅); depois rodar quickstart.md › US4 passos 1–4 (1 envio real em `npm run preview` + teste offline) e registrar o resultado (o 2º envio real é na T080, SC-005); commit
 
 **Checkpoint**: US1–US4 funcionando — formulário entrega mensagens reais.
 
@@ -200,8 +200,8 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 - [ ] T066 [P] [US5] Criar `src/intro/BreathingSamurai.tsx`: sprite final decorativo (`alt=""`), no computador caixa 316×264 a ~92px da direita e ~129px da base da Home com animação CSS de escala 1→1,02 em ~4 s; no celular ~140px, estático, sem cobrir texto; sem animação com movimento reduzido
 - [ ] T067 [US5] Colocar `BreathingSamurai` em `src/components/screens/HomeScreen.tsx` (computador e celular, spec FR-063, FR-066)
 - [ ] T068 [US5] Portar `referencias/intro/samurai-intro.js` para `src/intro/samuraiIntro.ts` com a API `playSamuraiIntro({ target, onTextReveal, onDone })` do contrato: sprites importados de `src/assets/intro/`, elemento `flash` removido, posição final a partir de `target`, limpeza completa, recalcular no `resize`, `?t=` só em `import.meta.env.DEV`
-- [ ] T069 [US5] Em `index.html`, script inline mínimo que aplica a cobertura preta `intro` desde o primeiro quadro apenas quando as condições do contrato valem (largura ≥ 1024, hash vazio/`#home`, sem movimento reduzido, sem a chave ou com `?intro`); a cobertura é só visual (`aria-hidden`, `pointer-events: none`)
-- [ ] T070 [US5] Criar `src/intro/SamuraiIntro.tsx`: decide com `shouldPlayIntro`, grava a chave ao iniciar, pré-carrega os sprites, oculta o `BreathingSamurai` durante a animação, chama `playSamuraiIntro` com a caixa do `BreathingSamurai`, remove a cobertura no fim e encerra se a janela virar celular; montar em `src/App.tsx`
+- [ ] T069 [US5] Em `index.html`, script inline mínimo que aplica a cobertura preta `intro` desde o primeiro quadro apenas quando as condições do contrato valem (largura ≥ 1024, hash vazio/`#home`, sem movimento reduzido, sem a chave ou com `?intro`); a cobertura é só visual (`aria-hidden`, `pointer-events: none`). As condições MUST ser idênticas às de `src/intro/shouldPlayIntro.ts`, com comentário nos dois arquivos apontando um para o outro e para [contracts/intro.md](./contracts/intro.md)
+- [ ] T070 [US5] Criar `src/intro/SamuraiIntro.tsx`: decide com `shouldPlayIntro`, grava a chave ao iniciar, pré-carrega os sprites, oculta o `BreathingSamurai` durante a animação, chama `playSamuraiIntro` com a caixa do `BreathingSamurai`, remove a cobertura no fim e encerra se a janela virar celular; se a cobertura existir mas `shouldPlayIntro` for falso, removê-la imediatamente (proteção contra divergência com T069); montar em `src/App.tsx`
 - [ ] T071 [US5] Em `src/components/screens/HomeScreen.tsx`, revelar linha de apoio → título → subtítulo → botões (só `opacity`, ~150 ms entre eles) ao receber `onTextReveal`; sem intro, textos visíveis desde o início
 - [ ] T072 [US5] Rodar `npm test` e quickstart.md › US5 passos 1–8 (incluindo conferência quadro a quadro: sem branco, samurai sempre escuro, feixe uma vez, ≤ 6 s); commit
 
@@ -219,7 +219,7 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 - [ ] T076 [P] Completar `index.html` (título "Willame Silva", `meta description` com o título da Home de `conteudo.md`, `theme-color #333333`) e `public/favicon.svg`
 - [ ] T077 Auditoria de segredos: `git grep -n "service_\|template_\|dznX"` não encontra nada fora do `.env`; `.env.example` sem valores; `git status` não lista `.env` (Princípio VIII)
 - [ ] T078 Rodar a validação completa: `npm test`, `npm run lint`, `npm run build` e quickstart.md › "Qualidade final"
-- [ ] T079 Deploy na Netlify: criar o site, cadastrar `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` antes do primeiro build, publicar `dist/` e adicionar o domínio publicado aos domínios permitidos do EmailJS (ações na conta do autor)
+- [ ] T079 Deploy na Netlify (conta do autor; o repositório já está conectado ao site): cadastrar `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` antes do primeiro build, publicar `dist/` e adicionar o domínio publicado aos domínios permitidos do EmailJS (ações na conta do autor)
 - [ ] T080 Validar o site publicado: tabela de links (quickstart.md › US2), envio real (US4 passo 5), animação na 1ª visita (US5) e Lighthouse no endereço público
 - [ ] T081 Quando o autor informar o repositório do código: preencher data-model.md `SiteInfo.sourceRepoUrl` em `src/content/site.ts`, enviar o código para esse repositório, confirmar o link "Código deste portfólio" (spec FR-033) e republicar
 
@@ -230,7 +230,7 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 ### Phase Dependencies
 
 - **Setup (Fase 1)**: sem dependências; T001 → T002 → T003, depois T004–T007 em paralelo.
-- **Fundação (Fase 2)**: depende da Fase 1; T008–T010 primeiro; T011–T017 e T019–T024 em paralelo; T018 depois de T011–T017; T025 por último. **Bloqueia todas as histórias.**
+- **Fundação (Fase 2)**: depende da Fase 1; T008–T010 primeiro; T011–T017, T019–T021, T023 e T024 em paralelo; T018 depois de T011–T017; T025 por último. **Bloqueia todas as histórias.**
 - **US1 (Fase 3)**: depende da Fase 2.
 - **US2 (Fase 4)** e **US3 (Fase 5)**: dependem da US1 (editam as telas e o `ProjectCard` criados nela); US2 e US3 podem andar em paralelo, exceto T049 × T053 (mesmo arquivo `ProjectCard.tsx`: fazer T049 antes de T053).
 - **US4 (Fase 6)**: depende da Fase 2 e da `ContactScreen` (T040); independe de US2/US3.
@@ -254,7 +254,7 @@ Setup → Fundação → US1 ─┬─▶ US2 ─┐
 ### Parallel Opportunities
 
 - Fase 1: T004, T005, T006, T007.
-- Fase 2: T011–T017 (um arquivo de conteúdo cada), T019–T022 (recursos), T023, T024.
+- Fase 2: T011–T017 (um arquivo de conteúdo cada), T019–T021 (recursos), T023, T024.
 - US1: T026–T027 (testes); T028–T036, T038–T040 (hooks, navbar, menu, paginação e telas).
 - US2: T045–T049.
 - US4: T057–T059.

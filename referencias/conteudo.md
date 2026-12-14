@@ -99,7 +99,7 @@ Texto do botão: **Para ver todos os certificados, basta clicar aqui ↑**
 
 - E-mail: willamesilvaop@gmail.com
 - WhatsApp: (98) 98222-1376
-- LinkedIn: https://linkedin.com/in/WillameSilvaDev
+- LinkedIn: https://linkedin.com/in/willamesilvadev
 - GitHub: https://github.com/WillameSilva31
 
 Formulário: Nome ("Como posso te chamar?") · E-mail ("seu@email.com") · Mensagem ("Conte sobre a vaga ou o projeto") · botão **Enviar mensagem**
@@ -126,3 +126,9 @@ Mensagens e rótulos que não aparecem no Figma, mas são necessários para o fo
 - Tela anterior · Próxima tela
 - Projetos anteriores · Próximos projetos
 - (abre em nova aba)
+
+**Textos alternativos das imagens**
+- Foto do Sobre: Foto de Willame Silva
+- Pouso Obras Sociais: Tela do sistema Pouso Obras Sociais
+- UAIfood: Tela do cardápio online UAIfood
+- WriteIm: Tela da rede WriteIm
