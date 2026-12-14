@@ -40,3 +40,7 @@
   posição do samurai no modo celular.
 - Itens marcados incompletos exigem atualização da spec antes de `/speckit-clarify` ou
   `/speckit-plan`.
+- Revalidado em 14/12/2026 após o FR-008 (centralizar o conteúdo das telas Sobre a Contato):
+  todos os itens continuam aprovados; nenhuma marcação [NEEDS CLARIFICATION].
+- Revalidado em 14/12/2026 após a mudança no FR-032 (cartão "Certificados em destaque" como
+  botão): todos os itens continuam aprovados.

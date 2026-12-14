@@ -311,6 +311,8 @@ Task: "src/services/validateContactMessage.ts"
 
 - [X] T082 [US5] Tocar a animação a cada carregamento da Home no computador (inclusive F5): remover a chave `samuraiIntroVista` e o `?intro` de `src/intro/shouldPlayIntro.ts`, `src/intro/SamuraiIntro.tsx`, `index.html` e `tests/intro/should-play-intro.test.ts` (contracts/intro.md › Regra de exibição); conferir no navegador e publicar
 - [X] T083 [US5] Ocultar a paginação do computador enquanto a animação toca e mostrá-la com fade ao fim (spec FR-067): `src/components/layout/Pagination.tsx` lê `useIntro`; teste em `tests/navigation/desktop-navigation.test.tsx`; conferir no navegador e publicar
+- [ ] T084 [US1] Centralizar na horizontal o bloco de conteúdo das telas Sobre a Contato, com o título alinhado ao bloco e o texto interno à esquerda (spec FR-008, SC-009): `src/components/screens/screenStyles.ts` e as seis telas em `src/components/screens/`; Home inalterada; conferir em 1024, 1440 e 1920px e no celular, e publicar
+- [ ] T085 [US2] Transformar o cartão "Certificados em destaque" no link da pasta de certificados, com estados de mouse por cima (sobe sobre a base) e pressionado (afunda e volta), foco visível e sem movimento com "reduzir movimento"; o texto "…clicar aqui ↑" vira indicação sem link (spec FR-032): `src/components/screens/EducationScreen.tsx`; ajustar o teste de links; conferir no navegador e publicar
 
 ## Notes
 

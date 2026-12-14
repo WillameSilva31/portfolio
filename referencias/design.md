@@ -14,6 +14,8 @@ Os textos vêm de `referencias/conteudo.md`, que prevalece em qualquer divergên
   móvel é derivado (ver "Celular").
 - Estrutura de cada tela: Navbar (72px) + Conteúdo (828px) + Paginação flutuante.
 - Margem lateral do conteúdo: **160px**; margem lateral da navbar: **80px**.
+- Telas Sobre a Contato: bloco de conteúdo (título incluído) centralizado na horizontal em
+  qualquer largura; o texto interno segue alinhado à esquerda (spec FR-008). A Home não muda.
 - Conteúdo das telas internas: padding **48px** em cima e **70px** embaixo.
 
 ## Cores (variáveis do Figma)
@@ -133,6 +135,10 @@ Letter-spacing 0 em tudo; sem caixa alta forçada.
 - Sombra "dura" em duas camadas: `0 10px 0 #1a1a1a` e `0 11px 0 4px #000`.
 - Curso/título em **`#ffffff`** Bold 22; instituição Bold 15 vermelho; período Regular 15 creme.
 - Certificados: lista com "•", Arimo Regular 16/150% creme.
+- O card "Certificados em destaque" é o botão da pasta de certificados (spec FR-032):
+  mouse por cima → o card sobe um pouco e a sombra dura (base escura) aparece mais;
+  pressionado → o card afunda na base e volta ao soltar. Com movimento reduzido, sem
+  deslocamento. Os cards de formação não têm esses estados.
 
 ## Telas
 
@@ -174,8 +180,8 @@ canto. Os textos e a paginação começam com opacidade 0. A coreografia e os te
 ### 06 · Formação
 - Título "Formação e certificados" 52px; duas colunas com gap **64px**:
   esquerda 498px (dois cards de formação, gap 28); direita 558px (card "Certificados em
-  destaque" + link "Para ver todos os certificados, basta clicar aqui ↑" em Arimo Bold 15
-  `#333333`, gap 20).
+  destaque" (clicável) + indicação "Para ver todos os certificados, basta clicar aqui ↑" em
+  Arimo Bold 15 `#333333`, gap 20; o texto aponta para o card e não é um link separado).
 
 ### 07 · Contato
 - Título "Vamos conversar?" 52px; duas colunas com gap **80px** (520 + 520):

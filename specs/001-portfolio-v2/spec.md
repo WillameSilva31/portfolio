@@ -75,6 +75,15 @@ cores, fontes e hierarquia nas telas v2 do Figma; imagens do samurai em
   tela continuam sem animação.
 - Q: Quando a paginação aparece se a animação toca? → A: Só depois que a animação termina;
   durante ela, a barra fica oculta e depois surge suavemente.
+- Q: O conteúdo das telas Sobre a Contato deve ficar centralizado? → A: Sim, na horizontal:
+  o bloco de conteúdo de cada uma dessas seis telas (título incluído) fica no centro da
+  largura disponível, com sobra igual dos dois lados. O texto dentro do bloco continua
+  alinhado à esquerda. A Home não muda. Motivo: em telas maiores o conteúdo ficava
+  deslocado para a esquerda, causando estranheza; a Home já está correta.
+- Q: O que abre a pasta de certificados? → A: O próprio cartão "Certificados em destaque" é o
+  botão. Ao passar o mouse, o cartão sobe um pouco sobre a sua base escura; ao clicar, ele
+  afunda na base e volta (efeito de clique). O texto "Para ver todos os certificados, basta
+  clicar aqui ↑" fica abaixo do cartão como indicação, apontando para ele.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -125,6 +134,11 @@ por cada forma de navegação disponível e conferir os textos com `referencias/
 12. **Given** um link terminado em `#contato`, **When** aberto no modo computador, **Then** o
     site abre direto na tela Contato; **When** aberto no modo celular, **Then** a página
     abre rolada até a seção Contato.
+13. **Given** o modo computador numa janela de 1920px, **When** o visitante abre qualquer tela
+    de Sobre a Contato, **Then** o conteúdo aparece no centro da tela, com o mesmo espaço
+    livre à esquerda e à direita, e o título começa na mesma linha vertical que o conteúdo
+    abaixo dele; **When** volta à Home, **Then** o texto continua alinhado à esquerda como
+    antes.
 
 ---
 
@@ -146,8 +160,8 @@ abertura listados abaixo.
 2. **Given** a Home, **When** o visitante clica em "Baixar currículo", **Then** o currículo
    (https://drive.google.com/file/d/113o4rrbEw_uus8nwIb4vufei3Uo5yiZg/view?usp=sharing) abre em
    nova aba e o portfólio continua aberto na aba original.
-3. **Given** a tela Formação, **When** o visitante clica em "Para ver todos os certificados,
-   basta clicar aqui ↑", **Then** a pasta do Drive
+3. **Given** a tela Formação, **When** o visitante clica em qualquer ponto do cartão
+   "Certificados em destaque", **Then** a pasta do Drive
    (https://drive.google.com/drive/folders/1uCLxlQ3Y3JfNJSDtWRPXsOw4WggxJZGs?usp=drive_link)
    abre em nova aba.
 4. **Given** a tela Contato, **When** o visitante clica em "Código deste portfólio" no rodapé,
@@ -164,6 +178,14 @@ abertura listados abaixo.
    Tutela F.C exibe "Ver site" (https://tutelafc.com.br) e apenas UAIfood exibe "Código no
    GitHub" (https://github.com/WillameSilva31/cardapio), ambos abrindo em nova aba; os demais
    quatro cartões não exibem botão de link.
+9. **Given** a tela Formação no computador, **When** o visitante passa o mouse sobre o cartão
+   "Certificados em destaque", **Then** o cartão sobe um pouco sobre a sua base escura;
+   **When** pressiona o botão do mouse, **Then** o cartão afunda na base; **When** solta,
+   **Then** o cartão volta a subir e a pasta abre. Os cartões de formação ao lado não reagem
+   ao mouse.
+10. **Given** a tela Formação usando só o teclado, **When** o visitante chega ao cartão
+    "Certificados em destaque" com Tab, **Then** o cartão mostra o foco visível; **When**
+    pressiona Enter, **Then** a pasta abre em nova aba.
 
 ---
 
@@ -324,6 +346,12 @@ no sistema.
 - **FR-007**: A tela Contato MUST exibir o texto "Vamos conversar?", os quatro canais de
   contato, o formulário e o rodapé "© 2026 Willame Silva Oliveira Filho · Tijolo por tijolo. 🧱"
   com o link "Código deste portfólio" exibido conforme FR-033.
+- **FR-008**: Nas telas Sobre, Experiência, Projetos, Habilidades, Formação e Contato, o bloco
+  de conteúdo (título e tudo abaixo dele) MUST ficar centralizado na horizontal, com a mesma
+  sobra à esquerda e à direita, em qualquer largura de janela; o título MUST se alinhar à
+  borda esquerda do bloco que encabeça. O texto dentro do bloco MUST continuar alinhado à
+  esquerda (parágrafos, listas, cartões e formulário não passam a ter texto centralizado).
+  As margens mínimas de FR-070 e do Figma continuam valendo. A Home MUST NOT mudar.
 
 **Navegação (modo computador)**
 
@@ -354,7 +382,15 @@ no sistema.
 
 - **FR-030**: "Ver projetos" MUST levar à tela/seção Projetos.
 - **FR-031**: "Baixar currículo" MUST abrir o currículo em nova aba.
-- **FR-032**: O botão de certificados MUST abrir a pasta do Drive em nova aba.
+- **FR-032**: O botão de certificados é o próprio cartão "Certificados em destaque": clicar
+  em qualquer ponto dele MUST abrir a pasta do Drive em nova aba. O cartão MUST ter três
+  estados visíveis: parado (como no Figma); mouse por cima (sobe um pouco sobre a sua base
+  escura); pressionado (afunda na base e volta ao soltar). Com "reduzir movimento" ativo, o
+  cartão MUST NOT se deslocar e indica o mouse por cima sem movimento. O cartão MUST ser
+  alcançável por Tab, com foco visível, e acionável por Enter; leitores de tela MUST anunciar
+  o título do cartão e que abre em nova aba (FR-036). O texto "Para ver todos os
+  certificados, basta clicar aqui ↑" MUST continuar abaixo do cartão como indicação, sem ser
+  um segundo link. Os cartões de formação MUST NOT ter esses efeitos.
 - **FR-033**: "Código deste portfólio" MUST abrir em nova aba o repositório público que o autor
   indicar: https://github.com/WillameSilva31/portfolio (confirmado pelo autor em 14/12/2026). O código deste portfólio MUST
   ser enviado para esse repositório antes da entrega. Enquanto o repositório não estiver
@@ -464,6 +500,9 @@ no sistema.
 - **SC-008**: Todas as interações do site podem ser concluídas apenas com o teclado, e a
   verificação automática de acessibilidade não aponta erros de contraste ou de texto
   alternativo.
+- **SC-009**: Nas larguras 1024, 1280, 1440, 1680 e 1920px, as seis telas de Sobre a Contato
+  têm o conteúdo centralizado: a diferença entre o espaço livre à esquerda e à direita do
+  bloco é de no máximo 2px; a 1440px, a posição do conteúdo coincide com o Figma.
 
 ## Assumptions
 

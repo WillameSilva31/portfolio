@@ -73,7 +73,7 @@ enquanto `sourceRepoUrl` for `null`.
 |---|---|---|
 | Home | Ver projetos | tela Projetos (celular: rola até a seção) |
 | Home | Baixar currículo | currículo no Drive em nova aba |
-| Formação | Para ver todos os certificados… | pasta do Drive em nova aba |
+| Formação | cartão "Certificados em destaque" (sobe no hover, afunda no clique) | pasta do Drive em nova aba |
 | Contato | E-mail | app de e-mail com `willamesilvaop@gmail.com` |
 | Contato | WhatsApp | conversa com +55 98 98222-1376 em nova aba |
 | Contato | LinkedIn / GitHub | perfis em nova aba |
