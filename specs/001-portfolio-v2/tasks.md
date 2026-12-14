@@ -90,28 +90,28 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 
 ### Tests for User Story 1
 
-- [ ] T026 [P] [US1] Escrever `tests/navigation/desktop-navigation.test.tsx` conforme [contracts/navigation.md](./contracts/navigation.md): clique no menu troca a tela, `aria-current` e texto "04 / 07 Projetos"; anterior/próxima e desabilitação nas pontas; ←/→ trocam de tela mas são ignoradas com foco em `input`/`textarea`; `pushState` com o hash; `popstate` volta; hash desconhecido abre Home; URL `#contato` abre Contato; "Ver projetos" leva a Projetos
-- [ ] T027 [P] [US1] Escrever `tests/navigation/mobile-navigation.test.tsx`: sem paginação; botão do menu com `aria-expanded`; item chama `scrollIntoView` e fecha o menu; `Esc` fecha e devolve o foco ao botão; sete seções com `id` igual ao hash
+- [X] T026 [P] [US1] Escrever `tests/navigation/desktop-navigation.test.tsx` conforme [contracts/navigation.md](./contracts/navigation.md): clique no menu troca a tela, `aria-current` e texto "04 / 07 Projetos"; anterior/próxima e desabilitação nas pontas; ←/→ trocam de tela mas são ignoradas com foco em `input`/`textarea`; `pushState` com o hash; `popstate` volta; hash desconhecido abre Home; URL `#contato` abre Contato; "Ver projetos" leva a Projetos
+- [X] T027 [P] [US1] Escrever `tests/navigation/mobile-navigation.test.tsx`: sem paginação; botão do menu com `aria-expanded`; item chama `scrollIntoView` e fecha o menu; `Esc` fecha e devolve o foco ao botão; sete seções com `id` igual ao hash
 
 ### Implementation for User Story 1
 
-- [ ] T028 [P] [US1] Criar `src/hooks/useScreenNavigation.ts` (data-model.md `NavigationState.currentIndex`, `NavigationState.direction`): `goTo`, `next`, `prev`, sincronização com hash via `pushState`/`popstate`/`hashchange`, setas do teclado com as exceções do contrato
-- [ ] T029 [P] [US1] Criar `src/hooks/useActiveSection.ts` com `IntersectionObserver` (seção com maior área visível)
-- [ ] T030 [P] [US1] Criar `src/components/layout/Navbar.tsx` (72px, padding 80px, gap 36px): marca → Home, links com `aria-current="page"` e texto ativo `blood-on-dark`, botão Contato vermelho com sublinhado `blood-on-dark` de 2px quando ativo (spec FR-010)
-- [ ] T031 [P] [US1] Criar `src/components/layout/MobileMenu.tsx`: navbar 64px, botão "Abrir menu"/"Fechar menu" (`uiText`), painel `ink` com os sete itens, item ativo `blood-on-dark`, `Esc` e retorno de foco
-- [ ] T032 [P] [US1] Criar `src/components/layout/Pagination.tsx`: pílula `ink` raio 30, setas com `aria-label` "Tela anterior"/"Próxima tela", texto de `paginationLabel`, botões `disabled` nas pontas, região `aria-live="polite"`
-- [ ] T033 [P] [US1] Criar `src/components/screens/HomeScreen.tsx` (fundo creme, sem bambu): linha de apoio, título, subtítulo e botão "Ver projetos" que leva à tela Projetos (data-model.md `HomeContent.primaryCta.target` = `projetos`, via prop `onNavigate`), layout de `design.md` (x 160, centralizado na vertical; celular 36–44px)
-- [ ] T034 [P] [US1] Criar `src/components/screens/AboutScreen.tsx`: foto circular 400px (240px no celular) com sombra e `alt` (data-model.md `AboutContent.photo.alt`), título e dois parágrafos
-- [ ] T035 [P] [US1] Criar `src/components/screens/ExperienceScreen.tsx` com o item de experiência (borda superior 20%, grade 3×2 no computador, 1–2 colunas no celular)
-- [ ] T036 [P] [US1] Criar `src/components/projects/ProjectCard.tsx` (357px, raio 12, sombra): mídia `label` sobre `ink` ou imagem `fit` sobre `media` com `srcset` 480/960, `loading="lazy"`, `width`/`height` (data-model.md `Project.media`); origem, título, descrição e tags (sem botões de link ainda)
-- [ ] T037 [US1] Criar `src/components/screens/ProjectsScreen.tsx` exibindo os 6 `ProjectCard` numa grade simples (provisória até a US3)
-- [ ] T038 [P] [US1] Criar `src/components/screens/SkillsScreen.tsx` (fundo `ink`, grupos 3×2 com tags claras, bloco "Como trabalho")
-- [ ] T039 [P] [US1] Criar `src/components/screens/EducationScreen.tsx` (cards `ink` com sombra dura, curso em branco, instituição `blood-on-dark`, card de certificados), sem o link do Drive ainda
-- [ ] T040 [P] [US1] Criar `src/components/screens/ContactScreen.tsx` com título, texto de chamada e rodapé (`SiteInfo.footer`), deixando as áreas de canais e formulário como props/slots
-- [ ] T041 [US1] Criar `src/components/layout/DesktopLayout.tsx`: trilho `flex` de 7 telas com `translateX(-i×100%)` (500 ms, sem transição com movimento reduzido), `inert` nas telas ocultas, cada tela `h-[calc(100dvh-72px)] overflow-y-auto` com espaço para a paginação, foco no `SectionTitle` ao navegar, `body` sem rolagem horizontal
-- [ ] T042 [US1] Criar `src/components/layout/MobileLayout.tsx`: sete `<section id>` empilhadas, `scroll-margin-top` da navbar, menu recolhível ligado a `scrollIntoView` (instantâneo com movimento reduzido) e `replaceState`, destaque via `useActiveSection`
-- [ ] T043 [US1] Montar `src/App.tsx`: escolhe `DesktopLayout` ou `MobileLayout` com `useIsDesktop`, preservando a tela/seção atual ao trocar de modo (contracts/navigation.md › Troca de modo)
-- [ ] T044 [US1] Rodar `npm test` e o roteiro manual quickstart.md › US1 (passos 1–10 + 9 larguras); corrigir o que falhar e fazer commit
+- [X] T028 [P] [US1] Criar `src/hooks/useScreenNavigation.ts` (data-model.md `NavigationState.currentIndex`, `NavigationState.direction`): `goTo`, `next`, `prev`, sincronização com hash via `pushState`/`popstate`/`hashchange`, setas do teclado com as exceções do contrato
+- [X] T029 [P] [US1] Criar `src/hooks/useActiveSection.ts` com `IntersectionObserver` (seção com maior área visível)
+- [X] T030 [P] [US1] Criar `src/components/layout/Navbar.tsx` (72px, padding 80px, gap 36px): marca → Home, links com `aria-current="page"` e texto ativo `blood-on-dark`, botão Contato vermelho com sublinhado `blood-on-dark` de 2px quando ativo (spec FR-010)
+- [X] T031 [P] [US1] Criar `src/components/layout/MobileMenu.tsx`: navbar 64px, botão "Abrir menu"/"Fechar menu" (`uiText`), painel `ink` com os sete itens, item ativo `blood-on-dark`, `Esc` e retorno de foco
+- [X] T032 [P] [US1] Criar `src/components/layout/Pagination.tsx`: pílula `ink` raio 30, setas com `aria-label` "Tela anterior"/"Próxima tela", texto de `paginationLabel`, botões `disabled` nas pontas, região `aria-live="polite"`
+- [X] T033 [P] [US1] Criar `src/components/screens/HomeScreen.tsx` (fundo creme, sem bambu): linha de apoio, título, subtítulo e botão "Ver projetos" que leva à tela Projetos (data-model.md `HomeContent.primaryCta.target` = `projetos`, via prop `onNavigate`), layout de `design.md` (x 160, centralizado na vertical; celular 36–44px)
+- [X] T034 [P] [US1] Criar `src/components/screens/AboutScreen.tsx`: foto circular 400px (240px no celular) com sombra e `alt` (data-model.md `AboutContent.photo.alt`), título e dois parágrafos
+- [X] T035 [P] [US1] Criar `src/components/screens/ExperienceScreen.tsx` com o item de experiência (borda superior 20%, grade 3×2 no computador, 1–2 colunas no celular)
+- [X] T036 [P] [US1] Criar `src/components/projects/ProjectCard.tsx` (357px, raio 12, sombra): mídia `label` sobre `ink` ou imagem `fit` sobre `media` com `srcset` 480/960, `loading="lazy"`, `width`/`height` (data-model.md `Project.media`); origem, título, descrição e tags (sem botões de link ainda)
+- [X] T037 [US1] Criar `src/components/screens/ProjectsScreen.tsx` exibindo os 6 `ProjectCard` numa grade simples (provisória até a US3)
+- [X] T038 [P] [US1] Criar `src/components/screens/SkillsScreen.tsx` (fundo `ink`, grupos 3×2 com tags claras, bloco "Como trabalho")
+- [X] T039 [P] [US1] Criar `src/components/screens/EducationScreen.tsx` (cards `ink` com sombra dura, curso em branco, instituição `blood-on-dark`, card de certificados), sem o link do Drive ainda
+- [X] T040 [P] [US1] Criar `src/components/screens/ContactScreen.tsx` com título, texto de chamada e rodapé (`SiteInfo.footer`), deixando as áreas de canais e formulário como props/slots
+- [X] T041 [US1] Criar `src/components/layout/DesktopLayout.tsx`: trilho `flex` de 7 telas com `translateX(-i×100%)` (500 ms, sem transição com movimento reduzido), `inert` nas telas ocultas, cada tela `h-[calc(100dvh-72px)] overflow-y-auto` com espaço para a paginação, foco no `SectionTitle` ao navegar, `body` sem rolagem horizontal
+- [X] T042 [US1] Criar `src/components/layout/MobileLayout.tsx`: sete `<section id>` empilhadas, `scroll-margin-top` da navbar, menu recolhível ligado a `scrollIntoView` (instantâneo com movimento reduzido) e `replaceState`, destaque via `useActiveSection`
+- [X] T043 [US1] Montar `src/App.tsx`: escolhe `DesktopLayout` ou `MobileLayout` com `useIsDesktop`, preservando a tela/seção atual ao trocar de modo (contracts/navigation.md › Troca de modo)
+- [X] T044 [US1] Rodar `npm test` e o roteiro manual quickstart.md › US1 (passos 1–10 + 9 larguras); corrigir o que falhar e fazer commit
 
 **Checkpoint**: site navegável nos dois modos com todo o conteúdo — MVP demonstrável.
 
