@@ -83,7 +83,7 @@ Depois, rode `/speckit.clarify`. É um bom momento para mostrar ao público a IA
 - Vite + React + TypeScript + Tailwind CSS
 - Fontes Shojumaru e Arimo; cores #333333, #fffdd0 e #d31717
 - Conteúdo em arquivos de dados tipados, separados dos componentes
-- Formulário com EmailJS (@emailjs/browser), sem backend. IDs em VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID e VITE_EMAILJS_PUBLIC_KEY, com .env fora do git e um .env.example. O template já existe e espera os campos name, email e message. Crie você mesmo o .env com VITE_EMAILJS_SERVICE_ID=service_rvzctpo, VITE_EMAILJS_TEMPLATE_ID=template_cxya726 e VITE_EMAILJS_PUBLIC_KEY=dznXxrjD6Ce9p5vzA. Coloque o .env no .gitignore antes do primeiro commit e deixe o .env.example sem os valores.
+- Formulário com EmailJS (@emailjs/browser), sem backend. IDs em VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID e VITE_EMAILJS_PUBLIC_KEY, com .env fora do git e um .env.example. O template já existe e espera os campos name, email e message. Crie você mesmo o .env com VITE_EMAILJS_SERVICE_ID=<valor removido>, VITE_EMAILJS_TEMPLATE_ID=<valor removido> e VITE_EMAILJS_PUBLIC_KEY=<valor removido>. Coloque o .env no .gitignore antes do primeiro commit e deixe o .env.example sem os valores.
 - Animação de entrada: adapte referencias/intro/samurai-intro.js e os sprites, em vez de recriar do zero. A primeira visita é controlada por localStorage; ?intro força a repetição (útil na demonstração).
 - Testes com Vitest e Testing Library (EmailJS simulado nos testes) e um teste manual de envio real no final
 - Deploy na Netlify, com as variáveis de ambiente configuradas lá
