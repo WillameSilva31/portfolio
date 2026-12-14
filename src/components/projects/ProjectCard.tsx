@@ -1,4 +1,6 @@
 import type { Project } from '../../content/types'
+import { projectLinkLabels } from '../../content/projects'
+import { ExternalLink } from '../ui/ExternalLink'
 import { TagList } from '../ui/Tag'
 
 function ProjectMedia({ media }: { media: Project['media'] }) {
@@ -26,6 +28,21 @@ function ProjectMedia({ media }: { media: Project['media'] }) {
   )
 }
 
+/** Só mostra o destino que existe e é público (Princípio III). */
+function ProjectLinks({ links }: { links: Project['links'] }) {
+  const items = (Object.keys(projectLinkLabels) as (keyof typeof projectLinkLabels)[]).filter((k) => links[k])
+  if (items.length === 0) return null
+  return (
+    <p className="mt-auto flex gap-4 pt-1">
+      {items.map((k) => (
+        <ExternalLink key={k} href={links[k]!} className="text-[15px] font-bold text-ink underline-offset-4 hover:underline">
+          {projectLinkLabels[k]}
+        </ExternalLink>
+      ))}
+    </p>
+  )
+}
+
 /** Card de projeto (design.md › Card de projeto). */
 export function ProjectCard({ project }: { project: Project }) {
   return (
@@ -36,6 +53,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <h3 className="text-[22px] leading-tight font-bold">{project.title}</h3>
         <p className="text-[15px] leading-[1.55] text-muted">{project.description}</p>
         <TagList tags={project.tags} />
+        <ProjectLinks links={project.links} />
       </div>
     </article>
   )
