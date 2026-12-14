@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { setIntro } from './introStore'
 import { playSamuraiIntro, preloadSprites, type Box } from './playSamuraiIntro'
-import { markIntroSeen, readIntroInput, shouldPlayIntro } from './shouldPlayIntro'
+import { readIntroInput, shouldPlayIntro } from './shouldPlayIntro'
 
 /** Se os sprites demorarem mais que isso, o conteúdo aparece sem animação. */
 const PRELOAD_LIMIT_MS = 3000
@@ -25,7 +25,8 @@ function targetBox(): Box {
 }
 
 /**
- * Toca a animação de entrada quando `shouldPlayIntro` permite (contracts/intro.md).
+ * Toca a animação de entrada a cada carregamento da Home no computador, quando
+ * `shouldPlayIntro` permite (contracts/intro.md).
  * A cobertura preta `#intro-cover` vem do `index.html` e é removida quando a animação
  * assume, ou de imediato se a animação não tocar.
  */
@@ -37,7 +38,6 @@ export function SamuraiIntro() {
       return
     }
 
-    markIntroSeen()
     setIntro({ phase: 'playing', textsRevealed: false })
     let stop: (() => void) | null = null
     let cancelled = false

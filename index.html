@@ -20,13 +20,10 @@
       (function () {
         try {
           var h = location.hash;
-          var seen = false;
-          try { seen = localStorage.getItem('samuraiIntroVista') === '1'; } catch (e) {}
           var play =
             matchMedia('(min-width: 1024px)').matches &&
             (h === '' || h === '#' || h === '#home') &&
-            !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-            (!seen || new URLSearchParams(location.search).has('intro'));
+            !matchMedia('(prefers-reduced-motion: reduce)').matches;
           if (!play) return;
           var c = document.createElement('div');
           c.id = 'intro-cover';
