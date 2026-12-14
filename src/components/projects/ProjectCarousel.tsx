@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { projects } from '../../content/projects'
 import { uiText } from '../../content/uiText'
 import { useIsDesktop } from '../../hooks/useIsDesktop'
+import { titleGap } from '../screens/screenStyles'
 import { ProjectCard } from './ProjectCard'
 
 const PER_PAGE = 3
@@ -53,7 +54,7 @@ export function ProjectCarousel({ title }: Props) {
 
   if (!isDesktop) {
     return (
-      <div className="mx-auto flex w-full max-w-[420px] flex-col gap-7">
+      <div className={`mx-auto flex w-full max-w-[420px] flex-col ${titleGap}`}>
         {title}
         <ul data-testid="project-list" className="flex w-full flex-col gap-6">
           {projects.map((p) => (
@@ -75,7 +76,7 @@ export function ProjectCarousel({ title }: Props) {
   const last = Math.min(first + PER_PAGE - 1, projects.length)
 
   return (
-    <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-7">
+    <div className={`mx-auto flex w-full max-w-[1120px] flex-col ${titleGap}`}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         {title}
         <div className="flex items-center gap-3">
@@ -86,7 +87,8 @@ export function ProjectCarousel({ title }: Props) {
           <Arrow dir="next" disabled={page === PAGES - 1} onClick={() => go(page + 1)} buttonRef={nextRef} />
         </div>
       </div>
-      <div className="-mx-3 overflow-clip px-3 pt-2.5 pb-10">
+      {/* -mt-2.5 compensa a folga de cima (sombra e hover dos cards): os cards começam a 32px do título (FR-009). */}
+      <div className="-mx-3 -mt-2.5 overflow-clip px-3 pt-2.5 pb-10">
         <ul
           data-testid="project-list"
           className={`grid auto-cols-[calc((100%-48px)/3)] grid-flow-col gap-x-6 ${rows} transition-transform duration-[450ms] ease-in-out motion-reduce:transition-none`}

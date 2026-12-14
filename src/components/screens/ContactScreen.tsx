@@ -3,15 +3,15 @@ import { contact } from '../../content/contact'
 import { site } from '../../content/site'
 import { ExternalLink } from '../ui/ExternalLink'
 import { SectionTitle } from '../ui/SectionTitle'
-import { screenBase, screenInner } from './screenStyles'
+import { screenInner, screenTop } from './screenStyles'
 
 type Props = { channels?: ReactNode; form?: ReactNode }
 
 /** Tela 07 · Contato: chamada, canais, rodapé e formulário. */
 export function ContactScreen({ channels, form }: Props) {
   return (
-    <div className={`bg-cream ${screenBase}`}>
-      <div className={`gap-8 ${screenInner}`}>
+    <div className={`bg-cream ${screenTop}`}>
+      <div className={screenInner}>
         <SectionTitle>{contact.title}</SectionTitle>
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
           <div className="flex flex-col gap-5">

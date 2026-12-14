@@ -3,7 +3,7 @@ import { education } from '../../content/education'
 import { site } from '../../content/site'
 import { uiText } from '../../content/uiText'
 import { SectionTitle } from '../ui/SectionTitle'
-import { screenBase, screenInner } from './screenStyles'
+import { screenInner, screenTop } from './screenStyles'
 
 const cardBase = 'flex flex-col rounded-[5px] bg-ink p-7 text-cream shadow-hard'
 const card = `on-dark ${cardBase}`
@@ -24,8 +24,8 @@ export function EducationScreen() {
   const titleId = useId()
   const newTabId = useId()
   return (
-    <div className={`bg-cream ${screenBase}`}>
-      <div className={`gap-8 ${screenInner}`}>
+    <div className={`bg-cream ${screenTop}`}>
+      <div className={screenInner}>
         <SectionTitle>{education.title}</SectionTitle>
         <div className="grid gap-10 lg:grid-cols-[498fr_558fr] lg:gap-16">
           <ul className="flex flex-col gap-7">

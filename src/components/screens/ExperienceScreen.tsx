@@ -2,7 +2,7 @@ import { experiences, experienceTitle } from '../../content/experience'
 import type { Experience } from '../../content/types'
 import { SectionTitle } from '../ui/SectionTitle'
 import { TagList } from '../ui/Tag'
-import { screenBase, screenInner } from './screenStyles'
+import { screenInner, screenTop } from './screenStyles'
 
 function ExperienceItem({ item }: { item: Experience }) {
   return (
@@ -19,8 +19,8 @@ function ExperienceItem({ item }: { item: Experience }) {
 /** Tela 03 · Experiência: grade 3×2 no computador. */
 export function ExperienceScreen() {
   return (
-    <div className={`bg-cream ${screenBase}`}>
-      <div className={`gap-6 ${screenInner}`}>
+    <div className={`bg-cream ${screenTop}`}>
+      <div className={screenInner}>
         <SectionTitle>{experienceTitle}</SectionTitle>
         <ol className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
           {experiences.map((item) => (

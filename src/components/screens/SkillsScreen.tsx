@@ -1,13 +1,13 @@
 import { skills } from '../../content/skills'
 import { SectionTitle } from '../ui/SectionTitle'
 import { TagList } from '../ui/Tag'
-import { screenBase, screenInner } from './screenStyles'
+import { screenInner, screenTop } from './screenStyles'
 
 /** Tela 05 · Habilidades (fundo escuro). */
 export function SkillsScreen() {
   return (
-    <div className={`on-dark bg-ink text-cream ${screenBase}`}>
-      <div className={`gap-8 ${screenInner}`}>
+    <div className={`on-dark bg-ink text-cream ${screenTop}`}>
+      <div className={screenInner}>
         <SectionTitle>{skills.title}</SectionTitle>
         <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {skills.groups.map((group) => (
