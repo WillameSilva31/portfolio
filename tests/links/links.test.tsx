@@ -1,10 +1,11 @@
-import { render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../../src/App'
 import { ContactScreen } from '../../src/components/screens/ContactScreen'
 import { education } from '../../src/content/education'
 import { site } from '../../src/content/site'
-import { setViewportWidth } from '../setup'
+import { EducationScreen } from '../../src/components/screens/EducationScreen'
+import { setReducedMotion, setViewportWidth } from '../setup'
 
 /** spec US2 / FR-030 a FR-036. Os links são os mesmos nos dois modos. */
 
@@ -77,5 +78,71 @@ describe('"Código deste portfólio" sem repositório', () => {
     site.sourceRepoUrl = null
     render(<ContactScreen />)
     expect(screen.queryByRole('link', { name: /Código deste portfólio/ })).toBeNull()
+  })
+})
+
+describe('cartão "Certificados em destaque": espera de 1 s antes de abrir (FR-032, SC-011)', () => {
+  const cardName = 'Certificados em destaque (abre em nova aba)'
+  let open: ReturnType<typeof vi.spyOn>
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+    open = vi.spyOn(window, 'open').mockReturnValue(null)
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+    open.mockRestore()
+  })
+
+  it('abre a pasta em nova aba só 1 segundo depois do clique', () => {
+    render(<EducationScreen />)
+    const card = screen.getByRole('link', { name: cardName })
+    expect(fireEvent.click(card)).toBe(false) // a navegação imediata é cancelada
+    vi.advanceTimersByTime(999)
+    expect(open).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(1)
+    expect(open).toHaveBeenCalledTimes(1)
+    expect(open).toHaveBeenCalledWith(site.certificatesUrl, '_blank', 'noopener,noreferrer')
+  })
+
+  it('cliques repetidos durante a espera abrem uma única aba', () => {
+    render(<EducationScreen />)
+    const card = screen.getByRole('link', { name: cardName })
+    fireEvent.click(card)
+    vi.advanceTimersByTime(400)
+    fireEvent.click(card)
+    fireEvent.click(card)
+    vi.advanceTimersByTime(2000)
+    expect(open).toHaveBeenCalledTimes(1)
+  })
+
+  it('Enter também afunda o cartão e abre depois de 1 segundo', () => {
+    render(<EducationScreen />)
+    const card = screen.getByRole('link', { name: cardName })
+    fireEvent.click(card, { detail: 0 }) // clique gerado pelo teclado
+    expect(card).toHaveAttribute('data-pressed')
+    act(() => vi.advanceTimersByTime(1000))
+    expect(card).not.toHaveAttribute('data-pressed')
+    expect(open).toHaveBeenCalledTimes(1)
+  })
+
+  it('com "reduzir movimento" abre na hora, sem espera', () => {
+    setReducedMotion(true)
+    render(<EducationScreen />)
+    const card = screen.getByRole('link', { name: cardName })
+    expect(fireEvent.click(card)).toBe(true) // o link segue o comportamento normal
+    vi.advanceTimersByTime(2000)
+    expect(open).not.toHaveBeenCalled()
+  })
+
+  it('Ctrl+clique e botão do meio seguem o navegador, sem espera', () => {
+    render(<EducationScreen />)
+    const card = screen.getByRole('link', { name: cardName })
+    expect(fireEvent.click(card, { ctrlKey: true })).toBe(true)
+    expect(fireEvent.click(card, { metaKey: true })).toBe(true)
+    expect(fireEvent.click(card, { shiftKey: true })).toBe(true)
+    expect(fireEvent.click(card, { button: 1 })).toBe(true)
+    vi.advanceTimersByTime(2000)
+    expect(open).not.toHaveBeenCalled()
   })
 })
