@@ -134,7 +134,7 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 - [X] T048 [P] [US2] Criar `src/components/contact/ContactChannels.tsx` (rótulo em negrito + valor; data-model.md `ContactChannel.href`, `ContactChannel.newTab`) e encaixá-lo em `src/components/screens/ContactScreen.tsx`
 - [X] T049 [P] [US2] Adicionar a linha de link em `src/components/projects/ProjectCard.tsx` ("Ver site"/"Código no GitHub", Arimo Bold 15) renderizada só quando data-model.md `Project.links` tiver o destino
 - [X] T050 [US2] Renderizar no rodapé de `src/components/screens/ContactScreen.tsx` o link "Código deste portfólio" somente se data-model.md `SiteInfo.sourceRepoUrl` não for `null` (spec FR-033)
-- [ ] T051 [US2] Rodar `npm test` e clicar em cada link da tabela quickstart.md › US2 nos dois modos; commit
+- [X] T051 [US2] Rodar `npm test` e clicar em cada link da tabela quickstart.md › US2 nos dois modos; commit
 
 **Checkpoint**: US1 + US2 funcionando — todos os destinos verificados.
 
@@ -148,14 +148,14 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 
 ### Tests for User Story 3
 
-- [ ] T052 [P] [US3] Escrever `tests/projects/carousel.test.tsx`: estado inicial "1–3 de 6" com "Projetos anteriores" desabilitada; "Próximos projetos" leva a "4–6 de 6" e se desabilita; cards fora da vista com `inert`; setas acionáveis por teclado; no celular, 6 cards e nenhuma seta/contador
+- [X] T052 [P] [US3] Escrever `tests/projects/carousel.test.tsx`: estado inicial "1–3 de 6" com "Projetos anteriores" desabilitada; "Próximos projetos" leva a "4–6 de 6" e se desabilita; cards fora da vista com `inert`; setas acionáveis por teclado; no celular, 6 cards e nenhuma seta/contador
 
 ### Implementation for User Story 3
 
-- [ ] T053 [US3] Converter `src/components/projects/ProjectCard.tsx` para `grid-template-rows: subgrid` (6 linhas: mídia, origem, título, descrição, tags, link) para alinhar o conteúdo entre cards (spec FR-043)
-- [ ] T054 [US3] Criar `src/components/projects/ProjectCarousel.tsx` (data-model.md `CarouselState.page`): janela 1120px, trilho com `translateX` em passos de 3 cards (~450 ms, sem transição com movimento reduzido), contador `aria-live` "1–3 de 6", setas circulares 47px (habilitada `ink`; desabilitada com borda e 40%), `inert` nos cards ocultos; no celular, lista vertical sem controles
-- [ ] T055 [US3] Usar `ProjectCarousel` em `src/components/screens/ProjectsScreen.tsx` com o cabeçalho de `design.md` (título à esquerda, contador e setas à direita)
-- [ ] T056 [US3] Rodar `npm test` e quickstart.md › US3 (incluindo conferir a mesma altura de início de título/descrição/tags/link); commit
+- [X] T053 [US3] Converter `src/components/projects/ProjectCard.tsx` para `grid-template-rows: subgrid` (6 linhas: mídia, origem, título, descrição, tags, link) para alinhar o conteúdo entre cards (spec FR-043)
+- [X] T054 [US3] Criar `src/components/projects/ProjectCarousel.tsx` (data-model.md `CarouselState.page`): janela 1120px, trilho com `translateX` em passos de 3 cards (~450 ms, sem transição com movimento reduzido), contador `aria-live` "1–3 de 6", setas circulares 47px (habilitada `ink`; desabilitada com borda e 40%), `inert` nos cards ocultos; no celular, lista vertical sem controles
+- [X] T055 [US3] Usar `ProjectCarousel` em `src/components/screens/ProjectsScreen.tsx` com o cabeçalho de `design.md` (título à esquerda, contador e setas à direita)
+- [X] T056 [US3] Rodar `npm test` e quickstart.md › US3 (incluindo conferir a mesma altura de início de título/descrição/tags/link); commit
 
 **Checkpoint**: grupo P1 completo (US1–US3) — portfólio publicável sem formulário e sem animação.
 
