@@ -1,7 +1,9 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import App from '../../src/App'
+import { Pagination } from '../../src/components/layout/Pagination'
+import { setIntro } from '../../src/intro/introStore'
 
 /** contracts/navigation.md › Modo computador (≥ 1024px). */
 
@@ -100,5 +102,23 @@ describe('navegação no computador', () => {
     await userEvent.click(within(menu()).getByRole('link', { name: 'Sobre' }))
     expect(sobre).not.toHaveAttribute('inert')
     expect(document.querySelector('[data-screen="home"]')).toHaveAttribute('inert')
+  })
+})
+
+describe('paginação e animação de entrada (spec FR-067)', () => {
+  afterEach(() => act(() => setIntro({ phase: 'idle', textsRevealed: false })))
+
+  it('fica oculta enquanto a animação toca e aparece quando ela termina', () => {
+    render(<App />)
+    act(() => setIntro({ phase: 'playing', textsRevealed: false }))
+    expect(screen.getByTestId('pagination')).toHaveClass('invisible', 'opacity-0')
+    act(() => setIntro({ phase: 'done', textsRevealed: true }))
+    expect(screen.getByTestId('pagination')).toHaveClass('visible', 'opacity-100')
+  })
+
+  it('sem animação (fase idle), aparece desde o início', () => {
+    act(() => setIntro({ phase: 'idle', textsRevealed: false }))
+    render(<Pagination index={0} onPrev={() => {}} onNext={() => {}} />)
+    expect(screen.getByTestId('pagination')).toHaveClass('visible', 'opacity-100')
   })
 })

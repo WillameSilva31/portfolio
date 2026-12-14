@@ -310,7 +310,7 @@ Task: "src/services/validateContactMessage.ts"
 ### Ajuste pedido pelo autor (14/12/2026)
 
 - [X] T082 [US5] Tocar a animação a cada carregamento da Home no computador (inclusive F5): remover a chave `samuraiIntroVista` e o `?intro` de `src/intro/shouldPlayIntro.ts`, `src/intro/SamuraiIntro.tsx`, `index.html` e `tests/intro/should-play-intro.test.ts` (contracts/intro.md › Regra de exibição); conferir no navegador e publicar
-- [ ] T083 [US5] Ocultar a paginação do computador enquanto a animação toca e mostrá-la com fade ao fim (spec FR-067): `src/components/layout/Pagination.tsx` lê `useIntro`; teste em `tests/navigation/desktop-navigation.test.tsx`; conferir no navegador e publicar
+- [X] T083 [US5] Ocultar a paginação do computador enquanto a animação toca e mostrá-la com fade ao fim (spec FR-067): `src/components/layout/Pagination.tsx` lê `useIntro`; teste em `tests/navigation/desktop-navigation.test.tsx`; conferir no navegador e publicar
 
 ## Notes
 
