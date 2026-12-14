@@ -32,8 +32,6 @@ Antes do primeiro commit: `git check-ignore .env` deve imprimir `.env`, e
   1680 e 1920px. Em cada uma, no console:
   `document.documentElement.scrollWidth <= innerWidth` → deve ser `true`.
 - **Movimento reduzido**: DevTools → Rendering → "Emulate CSS prefers-reduced-motion: reduce".
-- **Primeira visita**: DevTools → Application → Local Storage → apagar `samuraiIntroVista`
-  (ou abrir com `?intro`).
 - **Acessibilidade**: Lighthouse (modo celular e computador) sobre `npm run preview`.
 
 ---
@@ -114,7 +112,7 @@ honeypot, ausência de `window.alert`.
 
 **Automático**: `npm test -- intro` — tabela de casos de `shouldPlayIntro`.
 
-**Manual (computador, 1440×900, Local Storage limpo)**:
+**Manual (computador, 1440×900)**:
 1. Recarregar: tela preta desde o primeiro quadro → feixe branco uma vez → samurai com a
    espada erguida → pose do corte (mais longa) → mortal diminuindo → pouso no canto inferior
    direito → textos surgem em sequência. Tempo total ≤ 6 s.
@@ -122,12 +120,12 @@ honeypot, ausência de `window.alert`.
    quadro branco, samurai sempre escuro, feixe só uma vez.
 3. Durante a animação, apertar Tab e clicar no menu → funciona.
 4. Após o fim, o samurai "respira" continuamente.
-5. Recarregar → Home direto, samurai parado no canto. Com `?intro` → a animação toca de novo.
-6. Com movimento reduzido emulado (e `?intro`) → sem animação e sem respiração.
-7. Celular (390px), Local Storage limpo → sem animação; samurai pequeno e parado no canto
+5. Atualizar (F5) → a animação toca de novo. Trocar de tela pelo menu e voltar à Home → não toca.
+6. Com movimento reduzido emulado → sem animação e sem respiração.
+7. Celular (390px) → sem animação; samurai pequeno e parado no canto
    da Home, sem cobrir nada.
-8. Local Storage limpo, abrir `/#projetos` → sem animação; voltar à Home e recarregar → a
-   animação ainda toca (a visita anterior não contou).
+8. Abrir ou atualizar em `/#projetos` → sem animação; voltar à Home e atualizar → a animação
+   toca.
 
 ## Qualidade final (antes do deploy)
 

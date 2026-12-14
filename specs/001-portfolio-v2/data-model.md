@@ -139,4 +139,4 @@ Contador: `"1–3 de 6"` ou `"4–6 de 6"` (travessão "–"). Só existe no mod
 ### IntroState
 
 `'idle' | 'playing' | 'done'`. Regra de exibição em
-[contracts/intro.md](./contracts/intro.md). Chave persistida: `localStorage.samuraiIntroVista = '1'`.
+[contracts/intro.md](./contracts/intro.md). Nada é persistido: a regra vale a cada carregamento da página.

@@ -14,7 +14,7 @@ teclado e pelo histórico do navegador (`#home` … `#contato`). No celular (< 1
 ficam empilhadas, com rolagem vertical e menu recolhível. Conteúdo em arquivos TypeScript
 tipados; carrossel de projetos próprio (3 por vez, subgrid para alinhar); formulário enviado
 pelo EmailJS direto do navegador; animação do samurai adaptada de
-`referencias/intro/samurai-intro.js`, só no computador, na primeira visita. Build com Vite,
+`referencias/intro/samurai-intro.js`, só no computador, a cada carregamento da Home. Build com Vite,
 deploy na Netlify. Detalhes e alternativas em [research.md](./research.md).
 
 ## Technical Context
@@ -24,7 +24,7 @@ deploy na Netlify. Detalhes e alternativas em [research.md](./research.md).
 **Primary Dependencies**: Vite 8 (`@vitejs/plugin-react`; o template atual do Vite traz o oxlint no lugar do ESLint, e o Vitest é o 5), Tailwind CSS 4
 (`@tailwindcss/vite`), `@emailjs/browser`, `@fontsource/shojumaru`, `@fontsource/arimo`
 
-**Storage**: nenhum banco. `localStorage` só para a chave `samuraiIntroVista`
+**Storage**: nenhum banco e nada gravado no navegador (a animação toca a cada carregamento da Home)
 
 **Testing**: Vitest + jsdom + Testing Library (`react`, `user-event`, `jest-dom`); EmailJS
 simulado; roteiro manual no [quickstart.md](./quickstart.md) para layout, animação, envio real

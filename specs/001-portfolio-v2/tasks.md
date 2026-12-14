@@ -186,7 +186,7 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 
 ## Phase 7: User Story 5 - Animação de entrada do samurai (Priority: P3)
 
-**Goal**: na primeira visita no computador, a sequência do samurai; depois, samurai "respirando" no canto; celular, movimento reduzido e visitas seguintes vão direto à Home.
+**Goal**: a cada carregamento da Home no computador (inclusive F5), a sequência do samurai; depois, samurai "respirando" no canto; celular e movimento reduzido vão direto à Home.
 
 **Independent Test**: quickstart.md › US5 (passos 1–8).
 
@@ -306,6 +306,10 @@ Task: "src/services/validateContactMessage.ts"
 5. **Acabamento** (Fase 8) → revisões, deploy e validação no endereço público.
 
 ---
+
+### Ajuste pedido pelo autor (14/12/2026)
+
+- [ ] T082 [US5] Tocar a animação a cada carregamento da Home no computador (inclusive F5): remover a chave `samuraiIntroVista` e o `?intro` de `src/intro/shouldPlayIntro.ts`, `src/intro/SamuraiIntro.tsx`, `index.html` e `tests/intro/should-play-intro.test.ts` (contracts/intro.md › Regra de exibição); conferir no navegador e publicar
 
 ## Notes
 

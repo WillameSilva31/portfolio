@@ -132,14 +132,13 @@ Context ficou como NEEDS CLARIFICATION.
     nunca aparece fundo branco;
   - posição final calculada a partir do canto inferior direito da Home (espelho do botão
     "Ver projetos"), em vez de coordenadas fixas;
-  - `localStorage` com a chave `samuraiIntroVista` registra a visita **ao iniciar** a
-    animação; `?intro` força a repetição; `?t=` (congelar) só existe em desenvolvimento.
+  - toca a cada carregamento da Home (pedido do autor em 14/12/2026; antes era só na primeira
+    visita, com `localStorage`); `?t=` (congelar) só existe em desenvolvimento.
   - Ao terminar, o sobreposto é removido e o componente `BreathingSamurai` (sprite final,
     com animação CSS de "respiração" de escala ~1–1,02 em ~4 s, desligada com movimento
     reduzido) assume a mesma posição.
 - **Regra de decisão** (`shouldPlayIntro`): toca somente se modo computador **e** hash vazio ou
-  `#home` **e** sem `prefers-reduced-motion` **e** (sem registro no `localStorage` **ou**
-  `?intro` presente). Caso contrário, a Home aparece direto com o samurai parado.
+  `#home` **e** sem `prefers-reduced-motion`. Caso contrário, a Home aparece direto com o samurai parado.
 - **Acessibilidade**: o sobreposto é `aria-hidden` e `pointer-events: none`; o conteúdo da Home
   está no DOM desde o início (textos com `opacity: 0` → `1` em sequência, sem `display:none`),
   então menu, Tab e leitores de tela funcionam durante a animação (FR-065).

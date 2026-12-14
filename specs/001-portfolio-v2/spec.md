@@ -28,8 +28,8 @@ cores, fontes e hierarquia nas telas v2 do Figma; imagens do samurai em
   seções ficam empilhadas numa página única com rolagem apenas vertical.
 - **Tela atual**: no modo computador, a tela visível; no modo celular, a seção que ocupa a maior
   parte da área visível.
-- **Primeira visita**: o navegador do visitante ainda não registrou que a animação de entrada
-  foi vista.
+- **Carregamento da página**: abrir o site ou atualizá-lo (F5). Trocar de tela pelo menu, pela
+  paginação ou pelas setas não recarrega a página.
 
 ## Clarifications
 
@@ -66,6 +66,13 @@ cores, fontes e hierarquia nas telas v2 do Figma; imagens do samurai em
 - Q: Quantos envios reais validam o formulário? → A: 2 (um local e um no site publicado).
 - Q: Limite de tamanho da mensagem? → A: 5000 caracteres (Nome 100, E-mail 254).
 - Q: Fundo de bambu da Home? → A: Fica fora; a Home usa só o fundo creme.
+
+### Session 2026-12-14 (pedido do autor após a implementação)
+
+- Q: A animação de entrada toca só na primeira visita? → A: Não. Toca a cada carregamento da
+  página na Home do computador, inclusive ao atualizar (F5). Não há mais registro de visita
+  no navegador nem o parâmetro `?intro`. Celular, movimento reduzido e link direto para outra
+  tela continuam sem animação.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -222,22 +229,22 @@ willamesilvaop@gmail.com; simular falha de envio e confirmar o estado de erro.
 
 ---
 
-### User Story 5 - Ver a animação de entrada do samurai na primeira visita (Priority: P3)
+### User Story 5 - Ver a animação de entrada do samurai ao abrir a Home (Priority: P3)
 
-Na primeira visita, a tela começa preta, um feixe branco a corta, o samurai aparece, golpeia,
+Sempre que a página é carregada na Home do computador (inclusive ao atualizar com F5), a tela começa preta, um feixe branco a corta, o samurai aparece, golpeia,
 dá um mortal e pousa no canto inferior direito da Home; os textos surgem depois e o samurai
 fica "respirando" no canto.
 
 **Why this priority**: reforça a identidade visual e deixa uma boa impressão, mas o portfólio
 cumpre seu objetivo sem ela.
 
-**Independent Test**: abrir o site num navegador sem histórico de visita, assistir à
-animação, recarregar e confirmar que ela não se repete; repetir com "reduzir movimento" ativo
+**Independent Test**: abrir o site, assistir à animação, atualizar a página (F5) e
+confirmar que ela toca de novo; repetir com "reduzir movimento" ativo
 no sistema.
 
 **Acceptance Scenarios**:
 
-1. **Given** a primeira visita no modo computador, sem preferência por menos movimento,
+1. **Given** o carregamento da página na Home, no modo computador, sem preferência por menos movimento,
    **When** o site abre,
    **Then** a sequência é, em ordem: tela preta desde o primeiro quadro (nunca branca); um
    feixe branco corta a tela uma única vez; o samurai aparece com a espada erguida e depois na
@@ -249,14 +256,15 @@ no sistema.
    nem fundo branco, e o feixe não reaparece.
 3. **Given** a animação terminada, **When** o visitante permanece na Home, **Then** o samurai
    continua no canto com um movimento sutil de "respiração", indefinidamente.
-4. **Given** um visitante que já viu a animação neste navegador, **When** abre o site de novo,
-   **Then** a Home aparece direto, já com o samurai no canto.
+4. **Given** um visitante que já viu a animação, **When** atualiza a página (F5) na Home,
+   **Then** a animação toca de novo; **When** só troca de tela pelo menu, pela paginação ou
+   pelas setas, **Then** a animação não toca (a página não é recarregada).
 5. **Given** o sistema com "reduzir movimento" ativo, **When** o site abre, **Then** não há
    animação de entrada nem "respiração": a Home aparece direto, com o samurai parado no canto.
 6. **Given** a animação em andamento, **When** o visitante usa o teclado, um leitor de tela ou
    o menu, **Then** o conteúdo já está acessível e a navegação funciona; a animação não
    bloqueia cliques nem foco.
-7. **Given** o modo celular, mesmo na primeira visita, **When** o site abre, **Then** não há
+7. **Given** o modo celular, **When** o site abre, **Then** não há
    animação de entrada nem "respiração": a Home aparece direto, com o samurai parado, em
    tamanho pequeno, no canto inferior direito da seção Home, sem cobrir textos nem botões.
 
@@ -274,11 +282,10 @@ no sistema.
 - Cliques rápidos repetidos em "próxima" ou no menu: o site termina em uma tela válida, sem
   parar entre duas telas.
 - Imagem de projeto que não carrega: o cartão mantém o tamanho e exibe o texto alternativo.
-- Abrir o site no modo celular não conta como ter visto a animação; se o mesmo navegador
-  depois abrir no modo computador, a animação toca. Redimensionar a janela durante a visita
+- Redimensionar a janela durante a visita
   não inicia nem interrompe a animação.
-- Primeira visita por um link direto para outra tela (ex.: `#projetos`): a tela pedida abre
-  direto, sem animação, e a visita não conta como animação vista.
+- Abrir ou atualizar a página com um link direto para outra tela (ex.: `#projetos`): a tela
+  pedida abre direto, sem animação.
 - Endereço com identificador desconhecido (ex.: `#blog`): abre a Home.
 - Visitante que bloqueia o armazenamento do navegador: a animação pode tocar a cada visita,
   mas o site continua funcionando.
@@ -388,7 +395,7 @@ no sistema.
 
 **Animação de entrada**
 
-- **FR-060**: Na primeira visita no modo computador, sem preferência por menos movimento, o
+- **FR-060**: A cada carregamento da página (abrir ou atualizar) na Home, no modo computador, sem preferência por menos movimento, o
   site MUST exibir a
   sequência: tela preta → feixe branco corta a tela uma vez → samurai com a espada erguida →
   samurai na pose do corte (mais longa) → mortal com redução de tamanho → pouso no canto
@@ -399,8 +406,8 @@ no sistema.
 - **FR-062**: A animação MUST NOT ter piscadas, fundo branco no início ou repetição do feixe.
 - **FR-063**: Após o pouso, o samurai MUST permanecer no canto com uma "respiração" sutil e
   contínua.
-- **FR-064**: Quem já viu a animação no navegador, ou tem "reduzir movimento" ativo, MUST ver
-  a Home direto, com o samurai parado no canto.
+- **FR-064**: Quem tem "reduzir movimento" ativo MUST ver a Home direto, com o samurai parado
+  no canto. Trocar de tela dentro do site não recarrega a página e MUST NOT tocar a animação.
 - **FR-065**: A animação MUST NOT bloquear o acesso ao conteúdo: menu, links e leitores de
   tela funcionam durante ela, e o samurai é decorativo (ignorado por leitores de tela).
 - **FR-066**: No modo celular, o site MUST NOT exibir a animação de entrada nem a
@@ -445,8 +452,8 @@ no sistema.
   até 5 minutos, e cada envio mostra o resultado ao visitante em até 10 segundos.
 - **SC-006**: O conteúdo da Home pode ser lido e acionado em até 2 segundos após o carregamento
   numa conexão 4G típica, com ou sem a animação de entrada.
-- **SC-007**: A animação de entrada termina em até 6 segundos e aparece apenas uma vez por
-  navegador no modo computador; com "reduzir movimento" ativo ou no modo celular, aparece 0
+- **SC-007**: A animação de entrada termina em até 6 segundos e aparece uma vez por
+  carregamento da página na Home do computador; com "reduzir movimento" ativo ou no modo celular, aparece 0
   vezes.
 - **SC-008**: Todas as interações do site podem ser concluídas apenas com o teclado, e a
   verificação automática de acessibilidade não aponta erros de contraste ou de texto
@@ -454,8 +461,6 @@ no sistema.
 
 ## Assumptions
 
-- "Primeira visita" é registrada no navegador do visitante; limpar os dados do navegador faz a
-  animação tocar de novo.
 - O envio do formulário usa um serviço externo de envio de e-mail configurado por variáveis
   de ambiente (Princípios IV e VIII); a escolha do serviço fica para o plano.
 - As imagens de Pouso Obras Sociais, UAIfood e WriteIm vêm do site atual

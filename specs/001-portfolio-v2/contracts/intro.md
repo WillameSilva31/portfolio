@@ -10,8 +10,6 @@ type IntroInput = {
   isDesktop: boolean;          // largura ≥ 1024px
   hash: string;                // location.hash
   prefersReducedMotion: boolean;
-  alreadySeen: boolean;        // localStorage.samuraiIntroVista === '1' (erro de acesso → false)
-  forceReplay: boolean;        // URL contém ?intro
 };
 function shouldPlayIntro(i: IntroInput): boolean;
 ```
@@ -20,19 +18,19 @@ Toca somente quando **todas** as condições valem:
 
 1. `isDesktop`;
 2. `hash` vazio ou `#home`;
-3. `!prefersReducedMotion`;
-4. `!alreadySeen || forceReplay`.
+3. `!prefersReducedMotion`.
+
+Avaliada uma vez por carregamento da página: abrir ou atualizar (F5) a Home toca a animação de
+novo; trocar de tela dentro do site não recarrega a página. Nada é gravado no navegador.
 
 | Caso | Toca? |
 |---|---|
-| 1ª visita, computador, sem hash | sim |
-| 2ª visita | não |
-| 2ª visita com `?intro` | sim |
-| Movimento reduzido (mesmo com `?intro`) | não |
-| Celular (qualquer visita) | não, e não marca como vista |
-| 1ª visita por `#projetos` | não, e não marca como vista |
+| Computador, sem hash ou `#home` (abrir ou F5) | sim |
+| Movimento reduzido | não |
+| Celular | não |
+| Abrir ou atualizar em `#projetos` | não |
 
-A chave `samuraiIntroVista` é gravada **quando a animação começa**. `?t=<segundos>`
+`?t=<segundos>`
 (congelar quadro) só existe em desenvolvimento (`import.meta.env.DEV`).
 
 ## API da animação (`src/intro/playSamuraiIntro.ts`)
