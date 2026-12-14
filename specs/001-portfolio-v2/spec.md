@@ -73,6 +73,8 @@ cores, fontes e hierarquia nas telas v2 do Figma; imagens do samurai em
   página na Home do computador, inclusive ao atualizar (F5). Não há mais registro de visita
   no navegador nem o parâmetro `?intro`. Celular, movimento reduzido e link direto para outra
   tela continuam sem animação.
+- Q: Quando a paginação aparece se a animação toca? → A: Só depois que a animação termina;
+  durante ela, a barra fica oculta e depois surge suavemente.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -413,6 +415,10 @@ no sistema.
 - **FR-066**: No modo celular, o site MUST NOT exibir a animação de entrada nem a
   "respiração"; a Home MUST aparecer direto com o samurai parado, pequeno, no canto inferior
   direito da seção Home, sem cobrir textos nem botões.
+- **FR-067**: Enquanto a animação de entrada toca, a paginação do computador (setas e posição)
+  MUST ficar oculta e fora da ordem do Tab; ela MUST surgir suavemente assim que a animação
+  termina. Sem animação, a paginação aparece desde o início. As setas do teclado e o menu
+  continuam funcionando durante a animação (FR-065).
 
 **Qualidade transversal**
 

@@ -86,6 +86,7 @@ Letter-spacing 0 em tudo; sem caixa alta forçada.
 - Pílula `#333333`, raio 30, altura 40, padding 10/20, gap 20, centralizada, a **24px** da
   base da tela (y = 836 num frame de 900).
 - Seta anterior (chevron 6×12, traço 2,5px `#fffdd0`) · texto "NN / 07 Nome" · seta próxima.
+- Oculta durante a animação de entrada; surge com fade de 500 ms ao fim dela (spec FR-067).
 
 ### Tag
 - Borda 1px, raio 4, padding 5/10, Arimo Regular 13; gap 8px entre tags (quebra em linhas
