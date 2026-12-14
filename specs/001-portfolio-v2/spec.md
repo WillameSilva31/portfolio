@@ -84,6 +84,15 @@ cores, fontes e hierarquia nas telas v2 do Figma; imagens do samurai em
   botão. Ao passar o mouse, o cartão sobe um pouco sobre a sua base escura; ao clicar, ele
   afunda na base e volta (efeito de clique). O texto "Para ver todos os certificados, basta
   clicar aqui ↑" fica abaixo do cartão como indicação, apontando para ele.
+- Q: A pasta abre na hora do clique? → A: Não. O cartão afunda, volta a subir e só então,
+  1 segundo depois de soltar, a pasta abre em nova aba, para que dê para ver o cartão subir
+  de novo. Com "reduzir movimento" não há animação para ver, e a pasta abre na hora.
+- Q: O que é padronizar os títulos de Experiência a Contato? → A: Hoje cada título fica numa
+  altura diferente (a 1440×900: 73, 48, 131, 153 e 121px do topo da tela), porque cada tela
+  centraliza o conteúdo na vertical. Os cinco títulos passam a ficar na mesma posição
+  (mesma altura a partir do topo, mesmo tamanho, mesma borda esquerda), com o mesmo espaço
+  até o conteúdo abaixo. Trocar de tela não faz mais o título "pular". A tela Sobre fica
+  como está (título ao lado da foto).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -139,6 +148,10 @@ por cada forma de navegação disponível e conferir os textos com `referencias/
     livre à esquerda e à direita, e o título começa na mesma linha vertical que o conteúdo
     abaixo dele; **When** volta à Home, **Then** o texto continua alinhado à esquerda como
     antes.
+14. **Given** o modo computador, **When** o visitante passa de Experiência para Projetos,
+    Habilidades, Formação e Contato, **Then** o título de cada tela aparece exatamente no
+    mesmo lugar (mesma altura, mesma borda esquerda, mesmo tamanho) e o conteúdo começa à
+    mesma distância abaixo dele; o título não "pula" ao trocar de tela.
 
 ---
 
@@ -181,11 +194,16 @@ abertura listados abaixo.
 9. **Given** a tela Formação no computador, **When** o visitante passa o mouse sobre o cartão
    "Certificados em destaque", **Then** o cartão sobe um pouco sobre a sua base escura;
    **When** pressiona o botão do mouse, **Then** o cartão afunda na base; **When** solta,
-   **Then** o cartão volta a subir e a pasta abre. Os cartões de formação ao lado não reagem
-   ao mouse.
+   **Then** o cartão volta a subir e, 1 segundo depois de soltar, a pasta abre em nova aba.
+   Os cartões de formação ao lado não reagem ao mouse.
 10. **Given** a tela Formação usando só o teclado, **When** o visitante chega ao cartão
     "Certificados em destaque" com Tab, **Then** o cartão mostra o foco visível; **When**
-    pressiona Enter, **Then** a pasta abre em nova aba.
+    pressiona Enter, **Then** o cartão afunda e volta a subir, e a pasta abre em nova aba
+    1 segundo depois.
+11. **Given** o visitante acabou de clicar no cartão "Certificados em destaque", **When**
+    clica de novo antes de a pasta abrir, **Then** abre uma única aba.
+12. **Given** "reduzir movimento" ativo, **When** o visitante clica no cartão, **Then** a
+    pasta abre na hora, sem espera.
 
 ---
 
@@ -352,6 +370,14 @@ no sistema.
   borda esquerda do bloco que encabeça. O texto dentro do bloco MUST continuar alinhado à
   esquerda (parágrafos, listas, cartões e formulário não passam a ter texto centralizado).
   As margens mínimas de FR-070 e do Figma continuam valendo. A Home MUST NOT mudar.
+- **FR-009**: Nas telas Experiência, Projetos, Habilidades, Formação e Contato, o título MUST
+  ficar na mesma posição em todas: no modo computador, a 48px do topo da área de conteúdo
+  (logo abaixo do menu, como no Figma), com o mesmo tamanho e a mesma borda esquerda do
+  bloco centralizado (FR-008); o conteúdo abaixo do título MUST começar à mesma distância
+  dele em todas as cinco telas (32px). O conteúdo dessas telas deixa de ser centralizado na
+  vertical e passa a começar logo abaixo do título; o que sobrar de altura fica embaixo.
+  No modo celular, o mesmo espaço entre título e conteúdo vale para as cinco seções. A
+  Home e a tela Sobre MUST NOT mudar.
 
 **Navegação (modo computador)**
 
@@ -391,6 +417,12 @@ no sistema.
   o título do cartão e que abre em nova aba (FR-036). O texto "Para ver todos os
   certificados, basta clicar aqui ↑" MUST continuar abaixo do cartão como indicação, sem ser
   um segundo link. Os cartões de formação MUST NOT ter esses efeitos.
+  A pasta MUST abrir 1 segundo depois de o visitante soltar o clique (ou pressionar Enter),
+  para que o cartão seja visto voltando a subir; durante essa espera, cliques repetidos
+  MUST NOT abrir mais de uma aba, e a abertura MUST NOT ser barrada pelo navegador. Com
+  "reduzir movimento" ativo, a pasta MUST abrir na hora. Abrir em nova aba pelos atalhos do
+  navegador (botão do meio, Ctrl+clique, menu "Abrir em nova aba") MUST continuar
+  funcionando na hora, sem espera.
 - **FR-033**: "Código deste portfólio" MUST abrir em nova aba o repositório público que o autor
   indicar: https://github.com/WillameSilva31/portfolio (confirmado pelo autor em 14/12/2026). O código deste portfólio MUST
   ser enviado para esse repositório antes da entrega. Enquanto o repositório não estiver
@@ -503,6 +535,12 @@ no sistema.
 - **SC-009**: Nas larguras 1024, 1280, 1440, 1680 e 1920px, as seis telas de Sobre a Contato
   têm o conteúdo centralizado: a diferença entre o espaço livre à esquerda e à direita do
   bloco é de no máximo 2px; a 1440px, a posição do conteúdo coincide com o Figma.
+- **SC-010**: Em 1280×720, 1440×900 e 1920×1080, os títulos das cinco telas de Experiência a
+  Contato ficam na mesma posição (diferença de no máximo 1px na altura e na borda
+  esquerda), e o espaço entre título e conteúdo é o mesmo nas cinco.
+- **SC-011**: Em 10 de 10 cliques no cartão "Certificados em destaque" (mouse e Enter), o
+  cartão é visto afundando e voltando a subir antes de a pasta abrir, a pasta abre em
+  1 segundo (±0,2 s) depois de soltar, e cada clique abre exatamente uma aba.
 
 ## Assumptions
 
@@ -516,4 +554,8 @@ no sistema.
   O endereço que aparece em `conteudo.md` não deve ser usado até essa confirmação.
 - O comportamento e o tempo de referência da animação estão em
   `referencias/intro/samurai-intro.js` (palco 1440×900, duração ≈ 5 s).
+- A espera antes de abrir a pasta de certificados é de 1 segundo (escolha do autor), e não maior: os
+  navegadores só deixam um site abrir uma aba nova pouco tempo depois do clique, e uma
+  espera longa faria a aba ser barrada como pop-up. Se 1 segundo ainda for barrado em algum
+  navegador comum, o plano reduz a espera até não ser.
 - Fora do escopo: painel administrativo, login, blog e vários idiomas.

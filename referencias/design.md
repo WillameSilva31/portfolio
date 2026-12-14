@@ -17,6 +17,8 @@ Os textos vêm de `referencias/conteudo.md`, que prevalece em qualquer divergên
 - Telas Sobre a Contato: bloco de conteúdo (título incluído) centralizado na horizontal em
   qualquer largura; o texto interno segue alinhado à esquerda (spec FR-008). A Home não muda.
 - Conteúdo das telas internas: padding **48px** em cima e **70px** embaixo.
+- Experiência a Contato: título sempre a 48px do topo da área de conteúdo e **32px** até o
+  conteúdo; sem centralização vertical (spec FR-009). Sobre e Home não mudam.
 
 ## Cores (variáveis do Figma)
 
@@ -137,8 +139,9 @@ Letter-spacing 0 em tudo; sem caixa alta forçada.
 - Certificados: lista com "•", Arimo Regular 16/150% creme.
 - O card "Certificados em destaque" é o botão da pasta de certificados (spec FR-032):
   mouse por cima → o card sobe um pouco e a sombra dura (base escura) aparece mais;
-  pressionado → o card afunda na base e volta ao soltar. Com movimento reduzido, sem
-  deslocamento. Os cards de formação não têm esses estados.
+  pressionado → o card afunda na base e volta ao soltar; a pasta abre 1 s depois de soltar.
+  Com movimento reduzido, sem deslocamento e sem espera. Os cards de formação não têm esses
+  estados.
 
 ## Telas
 

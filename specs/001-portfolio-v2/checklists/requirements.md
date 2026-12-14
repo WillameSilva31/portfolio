@@ -44,3 +44,6 @@
   todos os itens continuam aprovados; nenhuma marcação [NEEDS CLARIFICATION].
 - Revalidado em 14/12/2026 após a mudança no FR-032 (cartão "Certificados em destaque" como
   botão): todos os itens continuam aprovados.
+- Revalidado em 14/12/2026 após o FR-009 (títulos padronizados de Experiência a Contato) e a
+  espera de 1 s no FR-032: todos os itens continuam aprovados; nenhuma marcação
+  [NEEDS CLARIFICATION].
