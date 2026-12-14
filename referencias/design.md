@@ -190,7 +190,8 @@ canto. Os textos e a paginação começam com opacidade 0. A coreografia e os te
 - Navbar 64px com a marca e um botão de menu; o menu abre um painel `#333333` com os sete
   itens (Contato mantém o estilo de botão vermelho).
 - Margem lateral 20px (até 640px) e 40px (640–1023px); títulos de seção 36px, título da Home
-  36–44px.
+  36–44px (abaixo de ~430px o título da Home reduz até 28px para a palavra "Desenvolvedor"
+  caber sem rolagem horizontal).
 - Grades de experiência, habilidades e formação viram 1 coluna (2 colunas a partir de 640px
   quando couber); Sobre empilha foto (240px) e texto; Contato empilha texto e formulário.
 - Cards de projeto em coluna única, largura total até 420px, centralizados.

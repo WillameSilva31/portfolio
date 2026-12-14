@@ -15,6 +15,7 @@ export const SectionTitle = forwardRef<HTMLHeadingElement, Props>(function Secti
       ref={ref}
       id={id}
       tabIndex={-1}
+      data-screen-title=""
       className={`font-display text-[36px] leading-tight font-normal lg:text-[52px] lg:leading-[69px] ${className}`}
     >
       {children}
