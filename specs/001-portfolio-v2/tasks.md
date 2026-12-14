@@ -217,7 +217,7 @@ tarefa deve ser verificável em poucos minutos e gerar **um commit** (Princípio
 - [X] T074 [P] Revisão de acessibilidade: percurso só com teclado em todas as telas, foco visível, `inert`, `aria-current`, textos alternativos, contraste (`blood-on-dark` sobre `ink`); Lighthouse Accessibility = 100 em `npm run preview` (SC-008)
 - [X] T075 [P] Revisão de desempenho: `npm run build` com JS inicial ≤ 120 KB gzip, imagens com `width`/`height` e `lazy` fora da Home, sprites carregados só com a intro; Lighthouse Performance ≥ 90 e Home acionável em ≤ 2 s com "Fast 4G" (SC-006)
 - [X] T076 [P] Completar `index.html` (título "Willame Silva", `meta description` com o título da Home de `conteudo.md`, `theme-color #333333`) e `public/favicon.svg`
-- [ ] T077 Auditoria de segredos: `git grep -n "service_\|template_\|dznX"` não encontra nada fora do `.env`; `.env.example` sem valores; `git status` não lista `.env` (Princípio VIII)
+- [X] T077 Auditoria de segredos: `git grep -n "service_\|template_\|dznX"` não encontra nada fora do `.env`; `.env.example` sem valores; `git status` não lista `.env` (Princípio VIII)
 - [X] T078 Rodar a validação completa: `npm test`, `npm run lint`, `npm run build` e quickstart.md › "Qualidade final"
 - [ ] T079 Deploy na Netlify (conta do autor; o repositório já está conectado ao site): cadastrar `VITE_EMAILJS_SERVICE_ID` (o ID do serviço Gmail, o mesmo do `.env` local), `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` antes do primeiro build, publicar `dist/` e adicionar o domínio publicado aos domínios permitidos do EmailJS (ações na conta do autor)
 - [ ] T080 Validar o site publicado: tabela de links (quickstart.md › US2), envio real (US4 passo 5), animação na 1ª visita (US5) e Lighthouse no endereço público
