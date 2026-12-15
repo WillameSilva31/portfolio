@@ -46,7 +46,9 @@ card; com "reduzir movimento", a troca é instantânea.
 ## Cenário 4: Home e fidelidade (SC-004, SC-006)
 
 Esperado: a Home não tem bambu em nenhum tamanho; no celular, hero ~32px e sem samurai.
-Comparar capturas com os frames do Figma "Notebook · 1366×768" e "Celular · 390×844".
+Comparar capturas das 7 seções com os frames do Figma "Notebook · 1366×768" (em 1366×768),
+"Celular · 390×844" (em 390×844) e v2 (em 1440×900): cores, fontes e componentes coincidem,
+salvo as alturas flexíveis reduzidas (FR-003).
 
 ## Cenário 5: tamanhos intermediários (SC-005)
 

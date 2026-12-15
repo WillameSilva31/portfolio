@@ -51,7 +51,7 @@ quickstart.md, já que jsdom não calcula layout.
 - [ ] T014 [P] [US1] Migrar src/components/screens/SkillsScreen.tsx para SectionFrame, com 3 colunas centralizadas (FR-075)
 - [ ] T015 [P] [US1] Migrar src/components/screens/EducationScreen.tsx para SectionFrame, mantendo as 2 colunas (FR-080)
 - [ ] T016 [P] [US1] Migrar src/components/screens/ContactScreen.tsx para SectionFrame, mantendo texto à esquerda e formulário à direita, com campos de altura flexível (FR-090)
-- [ ] T017 [US1] Verificar com Playwright em 1366×768 e 1366×650 os cenários 1, 2 e 6 do quickstart.md e registrar o resultado em specs/002-portfolio-responsivo/quickstart.md
+- [ ] T017 [US1] Verificar com Playwright em 1366×768 e 1366×650 os cenários 1, 2, 4 e 6 do quickstart.md, comparar as 7 seções com os frames do Figma "Notebook · 1366×768" (FR-100, SC-006) e registrar o resultado em specs/002-portfolio-responsivo/quickstart.md
 
 ---
 
@@ -76,7 +76,7 @@ quickstart.md, já que jsdom não calcula layout.
 - [ ] T030 [P] [US2] Em src/components/screens/ContactScreen.tsx, no celular, colocar o formulário primeiro e depois o texto, os contatos diretos e o rodapé, com fontes e espaçamentos compactos (FR-091)
 - [ ] T031 [P] [US2] Estender tests/layout/section-frame.test.tsx com a ordem do Contato no celular e a ausência do CTA de certificados
 - [ ] T032 [P] [US2] Atualizar tests/navigation/mobile-navigation.test.tsx para as seções com altura de uma tela e o menu hambúrguer
-- [ ] T033 [US2] Verificar com Playwright em 390×844 e 360×640 os cenários 1, 2, 3 e 6 do quickstart.md e registrar o resultado
+- [ ] T033 [US2] Verificar com Playwright em 390×844 e 360×640 os cenários 1, 2, 3, 4 e 6 do quickstart.md, comparar as 7 seções com os frames do Figma "Celular · 390×844" (FR-100, SC-006) e registrar o resultado
 
 ---
 
