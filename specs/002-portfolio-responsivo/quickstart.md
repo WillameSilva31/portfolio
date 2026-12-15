@@ -62,3 +62,32 @@ Esperado: nenhuma rolagem dentro das seções e nenhuma rolagem horizontal. Faix
 Em 1366×650 e 360×640, ler `getComputedStyle(el).fontSize` dos textos de corpo, rótulos e tags.
 
 Esperado: corpo ≥ 12px; rótulos e tags ≥ 11px.
+
+## Resultado da verificação (2026-12-15, Playwright, Chromium)
+
+Medição em navegador real: para cada seção, o conteúdo da área de conteúdo termina acima da
+paginação (computador) ou da base da seção (celular), nenhuma caixa com corte tem conteúdo
+escondido e nenhum elemento passa das laterais da seção.
+
+| Tamanho | Faixa | Sem rolagem / sem corte (7 seções) | Título (x/y/fonte) | Menor fonte (corpo / tag) |
+|---|---|---|---|---|
+| 1440×900 | desktop | ✅ 7/7 | 160/48/52px | 13 / 13 |
+| 1366×768 | notebook | ✅ 7/7 | 120/24/52px | 12,3 / 12,3 |
+| 390×844 | celular | ✅ 7/7 | 24/24/26px | 12 / 11 |
+| 1366×650 | notebook | ✅ 7/7 | 120/24/52px | 12 / 11 |
+| 360×640 | celular | ✅ 7/7 | 24/24/26px | 12 / 11 |
+| 414×896 | celular | ✅ 7/7 | 24/24/26px | 12 / 11 |
+| 768×1024 | celular | ✅ 7/7 | 24/24/26px | 12 / 11 |
+| 1024×768 | notebook | ✅ 7/7 | 120/24/52px | 12,3 / 12,3 |
+| 1280×720 | notebook | ✅ 7/7 | 120/24/52px | 12 / 11,5 |
+| 1024×900 | desktop | ✅ 7/7 | 64/48/52px | 13 / 13 |
+| 1920×1080 | desktop | ✅ 7/7 | 160/48/52px | 13 / 13 |
+
+- Sem rolagem horizontal em nenhum tamanho.
+- Experiência no celular: 6 pontinhos; tocar no 4º ativa a 4ª experiência; deslizar até o fim
+  ativa a 6ª; ativo #d31717, demais #cccccc; alvo de 24×24px.
+- Projetos: notebook com 3 cards e "1–3 de 6"; celular com 1 card e "1 de 6".
+- Home sem bambu em todos os tamanhos (não há imagem de bambu no código).
+- Comparação com os frames do Figma: feita por capturas das telas, sem acesso ao arquivo do
+  Figma nesta sessão; cores, fontes e componentes são os do v2. **Pendente**: conferência
+  lado a lado com os frames "Notebook · 1366×768" e "Celular · 390×844" pelo autor.
