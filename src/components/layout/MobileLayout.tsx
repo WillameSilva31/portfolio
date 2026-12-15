@@ -49,7 +49,7 @@ export function MobileLayout() {
       <MobileMenu open={menuOpen} onToggle={setMenuOpen} currentId={active} onNavigate={navigate} />
       <main>
         {screens.map((s) => (
-          <section key={s.id} id={s.id} aria-label={s.label} className="scroll-mt-16">
+          <section key={s.id} id={s.id} aria-label={s.label} className="h-[calc(100dvh-var(--navbar-height))] scroll-mt-16 overflow-clip">
             <ScreenContent id={s.id} onNavigate={navigate} />
           </section>
         ))}

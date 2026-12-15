@@ -42,7 +42,7 @@ export function DesktopLayout() {
               data-screen={s.id}
               aria-label={s.label}
               inert={i !== currentIndex}
-              className="h-full w-full shrink-0 overflow-y-auto"
+              className="h-full w-full shrink-0 overflow-clip"
             >
               <ScreenContent id={s.id} onNavigate={navigate} />
             </section>

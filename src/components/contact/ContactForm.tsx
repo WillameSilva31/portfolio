@@ -19,7 +19,7 @@ const empty: ContactFields = { name: '', email: '', message: '', company: '' }
 const ORDER: FieldName[] = ['name', 'email', 'message']
 
 const fieldClass =
-  'w-full rounded-[6px] border border-field bg-white p-3 text-[15px] leading-[1.4] text-ink aria-[invalid=true]:border-blood'
+  'w-full rounded-[6px] border border-field bg-white px-3 py-2 text-[14px] leading-[1.4] text-ink aria-[invalid=true]:border-blood lg:p-3 lg:text-[15px]'
 
 type FieldProps = {
   id: FieldName
@@ -32,8 +32,8 @@ function Field({ id, label, error, children }: FieldProps) {
   const inputId = `contato-${id}`
   const errorId = `${inputId}-erro`
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={inputId} className="text-[15px] leading-[1.4] font-bold">
+    <div className="flex flex-col gap-1 short:gap-0.5 lg:gap-1.5">
+      <label htmlFor={inputId} className="text-[13px] leading-[1.4] font-bold lg:text-[15px]">
         {label}
       </label>
       {children({ id: inputId, 'aria-invalid': Boolean(error), 'aria-describedby': error ? errorId : undefined })}
@@ -100,7 +100,7 @@ export function ContactForm() {
       aria-busy={sending}
       noValidate
       onSubmit={onSubmit}
-      className="flex w-full max-w-[520px] flex-col gap-4 rounded-2xl bg-form p-6 shadow-form sm:p-8"
+      className="flex w-full max-w-[520px] flex-col gap-2.5 short:gap-1.5 rounded-2xl bg-form p-4 short:p-3 shadow-form lg:gap-[clamp(10px,2dvh,16px)] lg:p-[clamp(20px,3.6dvh,32px)]"
     >
       <Field id="name" label={form.nameLabel} error={errors.name}>
         {(a11y) => (
@@ -114,7 +114,7 @@ export function ContactForm() {
             placeholder={form.namePlaceholder}
             value={fields.name}
             onChange={update('name')}
-            className={`h-11 ${fieldClass}`}
+            className={`h-9 short:h-8 lg:h-[clamp(36px,5.6dvh,44px)] ${fieldClass}`}
           />
         )}
       </Field>
@@ -131,7 +131,7 @@ export function ContactForm() {
             placeholder={form.emailPlaceholder}
             value={fields.email}
             onChange={update('email')}
-            className={`h-11 ${fieldClass}`}
+            className={`h-9 short:h-8 lg:h-[clamp(36px,5.6dvh,44px)] ${fieldClass}`}
           />
         )}
       </Field>
@@ -145,7 +145,7 @@ export function ContactForm() {
             placeholder={form.messagePlaceholder}
             value={fields.message}
             onChange={update('message')}
-            className={`h-[120px] resize-y ${fieldClass}`}
+            className={`h-16 short:h-12 resize-y lg:h-[clamp(64px,13dvh,120px)] ${fieldClass}`}
           />
         )}
       </Field>

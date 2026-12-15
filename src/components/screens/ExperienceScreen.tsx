@@ -1,33 +1,27 @@
 import { experiences, experienceTitle } from '../../content/experience'
-import type { Experience } from '../../content/types'
+import { useIsDesktop } from '../../hooks/useIsDesktop'
 import { SectionTitle } from '../ui/SectionTitle'
-import { TagList } from '../ui/Tag'
-import { screenInner, screenTop } from './screenStyles'
+import { ExperienceCard } from './ExperienceCard'
+import { ExperienceCarousel } from './ExperienceCarousel'
+import { SectionFrame } from './SectionFrame'
+import { contentWidth } from './screenStyles'
 
-function ExperienceItem({ item }: { item: Experience }) {
-  return (
-    <li className="flex flex-col gap-2.5 border-t border-ink/20 pt-5">
-      <p className="text-[14px] leading-[1.4] text-muted">{item.period}</p>
-      <h3 className="text-[20px] font-bold">{item.role}</h3>
-      <p className="text-[15px] leading-[1.4] font-bold text-blood">{item.company}</p>
-      <p className="text-[15px] leading-[1.5] text-muted">{item.description}</p>
-      <TagList tags={item.tags} />
-    </li>
-  )
-}
-
-/** Tela 03 · Experiência: grade 3×2 no computador. */
+/** Tela 03 · Experiência: grade de 3 colunas no computador, carrossel no celular (FR-060, FR-061). */
 export function ExperienceScreen() {
+  const isDesktop = useIsDesktop()
   return (
-    <div className={`bg-cream ${screenTop}`}>
-      <div className={screenInner}>
-        <SectionTitle>{experienceTitle}</SectionTitle>
-        <ol className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+    <SectionFrame className="bg-cream" title={<SectionTitle>{experienceTitle}</SectionTitle>}>
+      {isDesktop ? (
+        <ol className={`grid grid-cols-3 gap-x-6 gap-y-[clamp(8px,2dvh,16px)] ${contentWidth}`}>
           {experiences.map((item) => (
-            <ExperienceItem key={item.period + item.role} item={item} />
+            <li key={item.period + item.role}>
+              <ExperienceCard item={item} />
+            </li>
           ))}
         </ol>
-      </div>
-    </div>
+      ) : (
+        <ExperienceCarousel items={experiences} />
+      )}
+    </SectionFrame>
   )
 }

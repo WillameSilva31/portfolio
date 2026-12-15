@@ -1,29 +1,34 @@
 import { about } from '../../content/about'
 import { SectionTitle } from '../ui/SectionTitle'
-import { screenBase } from './screenStyles'
+import { SectionFrame } from './SectionFrame'
 
-/** Tela 02 · Sobre: foto circular + título e dois parágrafos. */
+/**
+ * Tela 02 · Sobre (spec 002 FR-050, FR-051): no computador, foto à esquerda e texto à direita;
+ * no celular, foto (~150px) centralizada e texto embaixo. A foto encolhe com a altura (FR-003).
+ */
 export function AboutScreen() {
   const { photo } = about
   return (
-    <div className={`bg-cream ${screenBase}`}>
-      <div className="flex flex-col items-center gap-10 lg:flex-row lg:justify-center lg:gap-16 xl:gap-20">
+    <SectionFrame className="bg-cream" title={<SectionTitle>{about.title}</SectionTitle>}>
+      <div className="flex min-h-0 w-full max-w-[1120px] flex-col items-center gap-4 lg:flex-row lg:justify-center lg:gap-16">
         <img
           src={photo.src}
           alt={photo.alt}
           width={photo.width}
           height={photo.height}
-          className="size-60 shrink-0 rounded-full object-cover shadow-photo lg:size-[320px] xl:size-[400px]"
+          className="aspect-square h-[clamp(96px,18dvh,150px)] w-auto shrink-0 rounded-full object-cover shadow-photo lg:h-[clamp(200px,48dvh,400px)]"
         />
-        <div className="flex max-w-[643px] flex-col gap-5">
-          <SectionTitle>{about.title}</SectionTitle>
+        <div className="flex max-w-[643px] flex-col gap-3 lg:gap-5">
           {about.paragraphs.map((p) => (
-            <p key={p.slice(0, 20)} className="text-[18px] leading-[1.6] text-muted">
+            <p
+              key={p.slice(0, 20)}
+              className="text-[clamp(13px,1.9dvh,16px)] leading-[1.5] text-muted lg:text-[clamp(15px,2.3dvh,18px)] lg:leading-[1.6]"
+            >
               {p}
             </p>
           ))}
         </div>
       </div>
-    </div>
+    </SectionFrame>
   )
 }

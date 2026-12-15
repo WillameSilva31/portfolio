@@ -41,8 +41,10 @@ describe.each([
     const card = screen.getByRole('link', { name: 'Certificados em destaque (abre em nova aba)' })
     for (const item of education.certificates) expect(card).toHaveTextContent(item)
 
-    const hint = screen.getByText(education.certificatesCta)
-    expect(hint.closest('a')).toBeNull()
+    // No celular, o texto de indicação não aparece (spec 002 FR-084).
+    const hint = screen.queryByText(education.certificatesCta)
+    if (width >= 1024) expect(hint?.closest('a')).toBeNull()
+    else expect(hint).toBeNull()
     expect(screen.queryByRole('link', { name: /Para ver todos os certificados/ })).toBeNull()
 
     for (const d of education.degrees) {

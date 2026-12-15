@@ -2,11 +2,14 @@ import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
 import { education } from '../../content/education'
 import { site } from '../../content/site'
 import { uiText } from '../../content/uiText'
+import { useIsDesktop } from '../../hooks/useIsDesktop'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { SectionTitle } from '../ui/SectionTitle'
-import { screenInner, screenTop } from './screenStyles'
+import { SectionFrame } from './SectionFrame'
+import { contentWidth } from './screenStyles'
 
-const cardBase = 'flex flex-col rounded-[5px] bg-ink p-7 text-cream shadow-hard'
+/** Padding compacto no celular e flexível pela altura no computador (FR-003, FR-081). */
+const cardBase = 'flex flex-col rounded-[5px] bg-ink p-4 short:p-2.5 text-cream shadow-hard lg:p-[clamp(16px,3.2dvh,28px)]'
 const card = `on-dark ${cardBase}`
 
 /** Espera entre soltar o clique e abrir a pasta, para ver o cartão subir de novo (FR-032). */
@@ -20,7 +23,7 @@ const KEY_PRESS_MS = 150
  * volta ao soltar. Com "reduzir movimento", não se desloca: só clareia. O anel de foco fica
  * no vermelho padrão (fora do cartão, sobre o creme), por isso sem `on-dark`.
  */
-const certificatesCard = `${cardBase} gap-3 cursor-pointer transition-[translate,box-shadow] duration-150 ease-out
+const certificatesCard = `${cardBase} gap-2 lg:gap-3 cursor-pointer transition-[translate,box-shadow] duration-150 ease-out
   motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-hard-raised
   motion-safe:active:translate-y-1.5 motion-safe:active:shadow-hard-pressed
   motion-safe:data-pressed:translate-y-1.5 motion-safe:data-pressed:shadow-hard-pressed
@@ -68,10 +71,10 @@ function CertificatesCard() {
       onClick={onClick}
       className={certificatesCard}
     >
-      <h3 id={titleId} className="text-[22px] font-bold text-white">
+      <h3 id={titleId} className="text-[16px] short:text-[15px] leading-tight font-bold text-white lg:text-[clamp(17px,2.7dvh,22px)]">
         {education.certificatesTitle}
       </h3>
-      <ul className="flex list-disc flex-col gap-3 pl-5 text-[16px] leading-[1.5]">
+      <ul className="flex list-disc flex-col gap-1 short:gap-0.5 pl-5 text-[13px] leading-[1.4] short:text-[12px] short:leading-[1.3] lg:gap-[clamp(4px,1.2dvh,12px)] lg:text-[clamp(13px,2dvh,16px)] lg:leading-[1.5]">
         {education.certificates.map((c) => (
           <li key={c}>{c}</li>
         ))}
@@ -83,28 +86,34 @@ function CertificatesCard() {
   )
 }
 
-/** Tela 06 · Formação e certificados. */
+/**
+ * Tela 06 · Formação e certificados. Computador: duas colunas (FR-080). Celular: MBA,
+ * Bacharelado e Certificados empilhados no topo, com 24px fixos entre eles, e sem o texto
+ * "Para ver todos os certificados…" (spec 002 FR-081 a FR-084).
+ */
 export function EducationScreen() {
+  const isDesktop = useIsDesktop()
   return (
-    <div className={`bg-cream ${screenTop}`}>
-      <div className={screenInner}>
-        <SectionTitle>{education.title}</SectionTitle>
-        <div className="grid gap-10 lg:grid-cols-[498fr_558fr] lg:gap-16">
-          <ul className="flex flex-col gap-7">
-            {education.degrees.map((d) => (
-              <li key={d.course} className={`${card} gap-1.5`}>
-                <h3 className="text-[22px] font-bold text-white">{d.course}</h3>
-                <p className="text-[15px] leading-[1.4] font-bold text-blood-on-dark">{d.institution}</p>
-                <p className="text-[15px] leading-[1.4]">{d.period}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-col gap-5">
-            <CertificatesCard />
-            <p className="text-[15px] leading-[1.4] font-bold text-ink">{education.certificatesCta}</p>
-          </div>
+    <SectionFrame
+      className="bg-cream"
+      align={isDesktop ? 'center' : 'top'}
+      title={<SectionTitle>{education.title}</SectionTitle>}
+    >
+      <div className={`grid gap-6 lg:grid-cols-[498fr_558fr] lg:items-start lg:gap-16 ${contentWidth}`}>
+        <ul className="flex flex-col gap-6 lg:gap-[clamp(12px,3dvh,28px)]">
+          {education.degrees.map((d) => (
+            <li key={d.course} className={`${card} gap-1 short:gap-0.5 lg:gap-1.5`}>
+              <h3 className="text-[16px] short:text-[15px] leading-tight font-bold text-white lg:text-[clamp(17px,2.7dvh,22px)]">{d.course}</h3>
+              <p className="text-[13px] leading-[1.4] short:text-[12px] short:leading-[1.3] font-bold text-blood-on-dark lg:text-[clamp(13px,1.9dvh,15px)]">{d.institution}</p>
+              <p className="text-[13px] leading-[1.4] short:text-[12px] short:leading-[1.3] lg:text-[clamp(13px,1.9dvh,15px)]">{d.period}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-col gap-5">
+          <CertificatesCard />
+          {isDesktop && <p className="text-[15px] leading-[1.4] font-bold text-ink">{education.certificatesCta}</p>}
         </div>
       </div>
-    </div>
+    </SectionFrame>
   )
 }

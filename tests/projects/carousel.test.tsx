@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { ProjectsScreen } from '../../src/components/screens/ProjectsScreen'
@@ -38,13 +38,35 @@ describe('carrossel de projetos no computador', () => {
   })
 })
 
+/** spec 002 FR-072; data-model.md › ProjectCarouselState. */
 describe('projetos no celular', () => {
-  it('mostra os 6 cards sem setas nem contador', () => {
+  it('mostra um card por vez, com setas e contador "1 de 6"', async () => {
     setViewportWidth(390)
     render(<ProjectsScreen />)
     expect(cards()).toHaveLength(6)
-    expect(inertState()).toEqual([false, false, false, false, false, false])
-    expect(screen.queryByRole('button', { name: 'Próximos projetos' })).toBeNull()
-    expect(screen.queryByTestId('carousel-counter')).toBeNull()
+    expect(inertState()).toEqual([false, true, true, true, true, true])
+    expect(screen.getByTestId('carousel-counter')).toHaveTextContent('1 de 6')
+    expect(screen.getByRole('button', { name: 'Projetos anteriores' })).toBeDisabled()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Próximos projetos' }))
+    expect(screen.getByTestId('carousel-counter')).toHaveTextContent('2 de 6')
+    expect(inertState()).toEqual([true, false, true, true, true, true])
+  })
+
+  it('a última página desabilita "Próximos projetos"', async () => {
+    setViewportWidth(390)
+    render(<ProjectsScreen />)
+    const next = screen.getByRole('button', { name: 'Próximos projetos' })
+    for (let i = 0; i < 5; i++) await userEvent.click(next)
+    expect(screen.getByTestId('carousel-counter')).toHaveTextContent('6 de 6')
+    expect(next).toBeDisabled()
+  })
+
+  it('trocar de faixa volta à primeira página', async () => {
+    render(<ProjectsScreen />)
+    await userEvent.click(screen.getByRole('button', { name: 'Próximos projetos' }))
+    expect(screen.getByTestId('carousel-counter')).toHaveTextContent('4–6 de 6')
+    act(() => setViewportWidth(390))
+    expect(screen.getByTestId('carousel-counter')).toHaveTextContent('1 de 6')
   })
 })

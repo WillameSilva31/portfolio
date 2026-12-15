@@ -1,13 +1,13 @@
 import { projectsTitle } from '../../content/projects'
 import { ProjectCarousel } from '../projects/ProjectCarousel'
 import { SectionTitle } from '../ui/SectionTitle'
-import { screenTop } from './screenStyles'
+import { SectionFrame } from './SectionFrame'
 
-/** Tela 04 · Projetos: título à esquerda, contador e setas à direita (design.md › Carrossel). */
+/** Tela 04 · Projetos: carrossel centralizado abaixo do título (spec 002 FR-070 a FR-072). */
 export function ProjectsScreen() {
   return (
-    <div className={`bg-cream ${screenTop}`}>
-      <ProjectCarousel title={<SectionTitle>{projectsTitle}</SectionTitle>} />
-    </div>
+    <SectionFrame className="bg-cream" title={<SectionTitle>{projectsTitle}</SectionTitle>}>
+      <ProjectCarousel />
+    </SectionFrame>
   )
 }

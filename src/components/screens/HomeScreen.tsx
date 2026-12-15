@@ -28,22 +28,22 @@ function useReveal(): (order: number) => Reveal {
         }
 }
 
-/** Tela 01 · Home (design.md › 01 · Home). Fundo creme, sem bambu. */
+/** Tela 01 · Home: fundo creme, sem bambu (FR-040); no celular, hero de 32px e sem samurai (FR-041). */
 export function HomeScreen({ onNavigate }: Props) {
   const isDesktop = useIsDesktop()
   const reveal = useReveal()
   const [tagline, title, subtitle, actions] = [0, 1, 2, 3].map(reveal)
 
   return (
-    <div className={`relative gap-6 bg-cream ${screenBase}`}>
-      {isDesktop && <BreathingSamurai desktop />}
+    <div className={`relative gap-6 short:gap-4 bg-cream ${screenBase}`}>
+      {isDesktop && <BreathingSamurai />}
       <p className={`relative text-[15px] leading-[1.4] text-muted ${tagline.className}`} style={tagline.style}>
         {home.tagline}
       </p>
       <h1
         tabIndex={-1}
         data-screen-title=""
-        className={`relative max-w-[1026px] font-display text-[clamp(28px,8.4vw,44px)] leading-[1.15] font-normal lg:text-[56px] ${title.className}`}
+        className={`relative max-w-[1026px] font-display text-[32px] leading-[1.15] font-normal lg:text-[56px] ${title.className}`}
         style={title.style}
       >
         {home.title}
@@ -58,7 +58,6 @@ export function HomeScreen({ onNavigate }: Props) {
         <Button onClick={() => onNavigate(home.primaryCta.target)}>{home.primaryCta.label}</Button>
         <ExternalLinkButton href={site.resumeUrl}>{home.secondaryCta.label}</ExternalLinkButton>
       </div>
-      {!isDesktop && <BreathingSamurai desktop={false} />}
     </div>
   )
 }

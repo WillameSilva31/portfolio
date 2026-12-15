@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Celular baixo (ex.: 360×640): compacta as alturas flexíveis (spec 002 FR-003, FR-004a). */
+@custom-variant short (@media (max-width: 1023px) and (max-height: 700px));
+
 /* Tokens de design: referencias/design.md */
 @theme {
   --color-ink: #333333;
@@ -39,14 +42,66 @@
 }
 
 @layer base {
+  /*
+   * Moldura das seções (spec 002 FR-010 a FR-016; contracts/layout.md).
+   * Faixas: celular < 1024px; a partir de 1024px, notebook com altura ≤ 800px e desktop com
+   * altura > 800px, sem interpolação. --title-* são valores fixos; --content-top e
+   * --pagination-space são alturas flexíveis (FR-003).
+   */
   :root {
     --focus-ring: var(--color-blood);
     --navbar-height: 72px;
+    /* desktop (layout v2) */
+    --title-top: 48px;
+    --title-inline: 160px;
+    --title-size: 52px;
+    --content-top: 24px;
+    /* paginação: 24px da base + 40px de pílula + folga */
+    --pagination-space: 88px;
+  }
+
+  @media (min-width: 1024px) and (max-width: 1279px) and (min-height: 801px) {
+    :root {
+      --title-inline: 64px;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-height: 800px) {
+    :root {
+      --title-top: 24px;
+      --title-inline: 120px;
+      --content-top: 16px;
+      --pagination-space: 80px;
+    }
   }
 
   @media (max-width: 1023px) {
     :root {
       --navbar-height: 64px;
+      --title-top: 24px;
+      --title-inline: 24px;
+      --title-size: 26px;
+      --content-top: 16px;
+      --pagination-space: 24px;
+    }
+  }
+
+  /* Compactação para telas baixas (FR-003). Os valores do título não mudam. */
+  @media (max-height: 700px) {
+    :root {
+      --content-top: 8px;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-height: 700px) {
+    :root {
+      --pagination-space: 72px;
+    }
+  }
+
+  @media (max-width: 1023px) and (max-height: 700px) {
+    :root {
+      --pagination-space: 12px;
     }
   }
 

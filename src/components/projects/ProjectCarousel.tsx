@@ -2,14 +2,11 @@ import { useRef, useState } from 'react'
 import { projects } from '../../content/projects'
 import { uiText } from '../../content/uiText'
 import { useIsDesktop } from '../../hooks/useIsDesktop'
-import { titleGap } from '../screens/screenStyles'
+import { contentWidth } from '../screens/screenStyles'
 import { ProjectCard } from './ProjectCard'
 
-const PER_PAGE = 3
-const PAGES = Math.ceil(projects.length / PER_PAGE)
-
-/** Seis linhas por card; o `gap-y-3` vira o espaçamento interno do card (12px). */
-const rows = 'grid-rows-[auto_auto_auto_auto_auto_1fr] gap-y-3'
+/** Seis linhas por card; o `gap-y` vira o espaçamento interno do card. */
+const rows = 'grid-rows-[auto_auto_auto_auto_auto_1fr] gap-y-[clamp(6px,1.1dvh,12px)]'
 
 function Arrow({ dir, disabled, onClick, buttonRef }: {
   dir: 'prev' | 'next'
@@ -24,7 +21,7 @@ function Arrow({ dir, disabled, onClick, buttonRef }: {
       onClick={onClick}
       disabled={disabled}
       aria-label={dir === 'prev' ? uiText.previousProjects : uiText.nextProjects}
-      className="grid size-[47px] place-items-center rounded-full bg-ink text-cream transition-colors disabled:cursor-not-allowed disabled:border-[1.5px] disabled:border-ink disabled:bg-transparent disabled:text-ink disabled:opacity-40"
+      className="grid size-10 place-items-center rounded-full bg-ink text-cream transition-colors disabled:cursor-not-allowed disabled:border-[1.5px] disabled:border-ink disabled:bg-transparent disabled:text-ink disabled:opacity-40 lg:size-[clamp(40px,6dvh,47px)]"
     >
       <svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true" focusable="false">
         <path
@@ -40,66 +37,48 @@ function Arrow({ dir, disabled, onClick, buttonRef }: {
   )
 }
 
-type Props = { title: React.ReactNode }
+/** Texto do contador (data-model.md › ProjectCarouselState.counter). */
+function counterText(page: number, perPage: number): string {
+  const first = page * perPage + 1
+  const last = Math.min(first + perPage - 1, projects.length)
+  return perPage === 1 ? `${first} de ${projects.length}` : `${first}–${last} de ${projects.length}`
+}
 
 /**
- * Carrossel de projetos (data-model.md › CarouselState; design.md › Carrossel).
- * Computador: 3 cards por vez; celular: lista vertical sem controles.
+ * Carrossel de projetos (spec 002 FR-070 a FR-072). `perPage` segue
+ * data-model.md › ProjectCarouselState.perPage: 3 no computador, 1 no celular;
+ * `page` (ProjectCarouselState.page) vai de 0 a ⌈6/perPage⌉−1.
  */
-export function ProjectCarousel({ title }: Props) {
-  const isDesktop = useIsDesktop()
+function Carousel({ perPage }: { perPage: number }) {
   const [page, setPage] = useState(0)
   const prevRef = useRef<HTMLButtonElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
-
-  if (!isDesktop) {
-    return (
-      <div className={`mx-auto flex w-full max-w-[420px] flex-col ${titleGap}`}>
-        {title}
-        <ul data-testid="project-list" className="flex w-full flex-col gap-6">
-          {projects.map((p) => (
-            <li key={p.id} className={`grid ${rows}`}>
-              <ProjectCard project={p} />
-            </li>
-          ))}
-        </ul>
-      </div>
-    )
-  }
+  const pages = Math.ceil(projects.length / perPage)
 
   const go = (to: number) => {
     setPage(to)
     // A seta clicada pode ficar desabilitada: o foco passa para a outra.
-    queueMicrotask(() => (to === 0 ? nextRef : prevRef).current?.focus())
+    queueMicrotask(() => (to === 0 ? nextRef : to === pages - 1 ? prevRef : null)?.current?.focus())
   }
-  const first = page * PER_PAGE + 1
-  const last = Math.min(first + PER_PAGE - 1, projects.length)
 
   return (
-    <div className={`mx-auto flex w-full max-w-[1120px] flex-col ${titleGap}`}>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        {title}
-        <div className="flex items-center gap-3">
-          <p data-testid="carousel-counter" aria-live="polite" className="mr-1 text-[15px] font-bold text-muted">
-            {first}–{last} de {projects.length}
-          </p>
-          <Arrow dir="prev" disabled={page === 0} onClick={() => go(page - 1)} buttonRef={prevRef} />
-          <Arrow dir="next" disabled={page === PAGES - 1} onClick={() => go(page + 1)} buttonRef={nextRef} />
-        </div>
+    <div className={`flex min-h-0 flex-col gap-2 ${perPage === 1 ? 'max-w-[420px]' : ''} ${contentWidth}`}>
+      <div className="flex items-center justify-end gap-3">
+        <p data-testid="carousel-counter" aria-live="polite" className="mr-1 text-[15px] font-bold text-muted">
+          {counterText(page, perPage)}
+        </p>
+        <Arrow dir="prev" disabled={page === 0} onClick={() => go(page - 1)} buttonRef={prevRef} />
+        <Arrow dir="next" disabled={page === pages - 1} onClick={() => go(page + 1)} buttonRef={nextRef} />
       </div>
-      {/* -mt-2.5 compensa a folga de cima (sombra e hover dos cards): os cards começam a 32px do título (FR-009). */}
-      <div className="-mx-3 -mt-2.5 overflow-clip px-3 pt-2.5 pb-10">
+      {/* Sem caixa de corte (a sombra não é cortada): os cards das outras páginas ficam transparentes. */}
+      <div className="min-h-0 pt-1 pb-3">
         <ul
           data-testid="project-list"
-          className={`grid auto-cols-[calc((100%-48px)/3)] grid-flow-col gap-x-6 ${rows} transition-transform duration-[450ms] ease-in-out motion-reduce:transition-none`}
+          className={`grid grid-flow-col gap-x-6 ${perPage === 1 ? 'auto-cols-[100%]' : 'auto-cols-[calc((100%-48px)/3)]'} ${rows} transition-transform duration-[450ms] ease-in-out motion-reduce:transition-none`}
           style={{ transform: `translateX(calc(${-page} * (100% + 24px)))` }}
         >
           {projects.map((p, i) => (
-            <li
-              key={p.id}
-              inert={Math.floor(i / PER_PAGE) !== page}
-              className="row-span-6 grid grid-rows-subgrid"
-            >
+            <li key={p.id} inert={Math.floor(i / perPage) !== page} className="row-span-6 grid grid-rows-subgrid transition-opacity duration-[450ms] inert:opacity-0 motion-reduce:transition-none">
               <ProjectCard project={p} />
             </li>
           ))}
@@ -107,4 +86,10 @@ export function ProjectCarousel({ title }: Props) {
       </div>
     </div>
   )
+}
+
+/** Trocar de faixa recomeça na primeira página (data-model.md › ProjectCarouselState.page). */
+export function ProjectCarousel() {
+  const isDesktop = useIsDesktop()
+  return <Carousel key={isDesktop ? 'desktop' : 'mobile'} perPage={isDesktop ? 3 : 1} />
 }
