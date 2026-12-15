@@ -378,6 +378,10 @@ no sistema.
   vertical e passa a começar logo abaixo do título; o que sobrar de altura fica embaixo.
   No modo celular, o mesmo espaço entre título e conteúdo vale para as cinco seções. A
   Home e a tela Sobre MUST NOT mudar.
+- > **Substituídos pela spec 002** (`specs/002-portfolio-responsivo`): FR-008 e FR-009 (posição
+  > do título e conteúdo começando no topo) → spec 002 FR-010 a FR-016 (título em posição fixa,
+  > conteúdo centralizado na vertical); a grade de 1 coluna no celular e o samurai da Home no
+  > celular (design.md › Celular) → spec 002 FR-041, FR-061 e FR-076.
 
 **Navegação (modo computador)**
 
@@ -444,7 +448,7 @@ no sistema.
 - **FR-043**: Nos cartões visíveis lado a lado, título, descrição, tags e link MUST começar na
   mesma altura.
 - **FR-044**: No modo celular, os seis cartões MUST ficar um abaixo do outro, sem setas e sem
-  contador.
+  contador. **Substituído pela spec 002 FR-072** (um card por vez, com setas e contador "1 de 6").
 
 **Formulário de contato**
 
