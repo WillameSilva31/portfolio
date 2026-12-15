@@ -3,15 +3,12 @@ import { useIntro } from './introStore'
 
 /**
  * Samurai parado no canto da Home (contracts/intro.md › Samurai parado). Decorativo.
- * - Computador: ~22% da largura (até 316px), a ~92px da direita e ~129px da base,
- *   "respirando" (escala 1 → 1,02 em 4 s; desligado com movimento reduzido).
- * - Celular: 140px, estático, no fluxo abaixo dos botões (não cobre nada).
+ * Só no computador: ~22% da largura (até 316px), a ~92px da direita e ~129px da base,
+ * "respirando" (escala 1 → 1,02 em 4 s; desligado com movimento reduzido).
+ * No celular não aparece (spec 002 FR-041).
  */
-export function BreathingSamurai({ desktop }: { desktop: boolean }) {
+export function BreathingSamurai() {
   const { phase } = useIntro()
-  if (!desktop) {
-    return <img src={samurai} alt="" width={600} height={500} className="mt-4 w-[140px] self-end" />
-  }
   return (
     <img
       src={samurai}
